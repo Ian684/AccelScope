@@ -1,0 +1,37 @@
+{
+  "yosys": "0.71.188-dev.1267",
+  "nextpnr": "0.12.0-dev.870",
+  "args": [
+    "--hx8k",
+    "--package",
+    "ct256",
+    "--json",
+    "design.json",
+    "--report",
+    "timing.json",
+    "--seed",
+    "17",
+    "--freq",
+    "150",
+    "--timing-allow-fail",
+    "--pcf-allow-unconstrained",
+    "--quiet"
+  ],
+  "name": "x1_split16",
+  "lanes": 1,
+  "depth": 5,
+  "verified": true,
+  "protocol_steps": 9,
+  "fmax": 163.63934326171875,
+  "lut": 215,
+  "ff": 305,
+  "carry": 90,
+  "cells": {
+    "SB_CARRY": 90,
+    "SB_DFFE": 295,
+    "SB_DFFESR": 10,
+    "SB_LUT4": 215
+  },
+  "logic_cells": 481,
+  "sha256": "bd6a2ba73b3122d2b2147e8324f34e94c6760b7c0576fa65bd7c4771168ef351"
+}

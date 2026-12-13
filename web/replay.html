@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
+  <title>AccelScope · 串流波形檢視器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #142b3a;
+      background: #f1f5f7;
+      font:
+        14px/1.6 "Segoe UI",
+        "Microsoft JhengHei",
+        sans-serif;
+      --rule: #dae3e8;
+      --muted: #546c7e;
+    }
+    header {
+      background: #102738;
+      color: white;
+    }
+    main,
+    .head {
+      width: min(1180px, 94%);
+      margin: auto;
+    }
+    .head,
+    .row,
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .head {
+      height: 64px;
+      font:
+        600 21px "Segoe UI",
+        sans-serif;
+    }
+    .head small {
+      color: #b3c9d6;
+      font: 12px Consolas;
+      letter-spacing: 1px;
+    }
+    .badge {
+      margin-left: auto;
+      color: #78ecd1;
+      font: 13px Consolas;
+    }
+    main {
+      padding: 24px 0;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 24px;
+    }
+    h2 {
+      font-size: 16px;
+    }
+    small,
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .row {
+      justify-content: space-between;
+    }
+    select,
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid #cbd8df;
+      color: inherit;
+      background: white;
+      padding: 7px 12px;
+      border-radius: 7px;
+    }
+    button:hover,
+    select:hover {
+      border-color: #007661;
+    }
+    button:focus-visible {
+      outline: 3px solid #ffba66;
+    }
+    #pick {
+      min-width: 180px;
+      font:
+        600 16px Consolas,
+        monospace;
+    }
+    #play {
+      color: white;
+      background: #10364b;
+      border-color: #10364b;
+      min-width: 78px;
+    }
+    .tile,
+    .box {
+      background: white;
+      border: 1px solid var(--rule);
+      padding: 16px 20px;
+      border-radius: 12px;
+      min-width: 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .big {
+      font:
+        700 26px/1.5 Consolas,
+        monospace;
+    }
+    .tile:first-child {
+      background: #113346;
+      color: #7ef3d4;
+    }
+    .tile:first-child small {
+      color: #c1d7e1;
+    }
+    .wave {
+      background: #102837;
+      border-radius: 10px;
+      color: #cce3ef;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .wave .row {
+      color: #bed7e4;
+      font-size: 12px;
+    }
+    .controls {
+      gap: 7px;
+    }
+    input {
+      flex: 1;
+      min-width: 100px;
+      accent-color: #007867;
+    }
+    #pos {
+      font:
+        600 16px Consolas,
+        monospace;
+      width: 76px;
+      text-align: center;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    svg.plot {
+      display: block;
+      width: 100%;
+      min-width: 770px;
+      cursor: crosshair;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr 1fr 1.35fr;
+      margin: 14px 0;
+    }
+    .line {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule);
+      padding: 6px 0;
+    }
+    .line b,
+    .mono {
+      font-family: Consolas, monospace;
+    }
+    .flag {
+      background: #def7ee;
+      color: #00614e;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .stall {
+      background: #fff1dc;
+      color: #935406;
+    }
+    .reset {
+      background: #f6e5fc;
+      color: #803897;
+    }
+    #cause {
+      margin-top: 10px;
+    }
+    a {
+      color: #007661;
+    }
+    .foot {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 14px 0;
+    }
+    .legend span {
+      display: inline-block;
+      margin-left: 16px;
+    }
+    .legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+    }
+    .help {
+      margin-top: 8px;
+    }
+    @media (max-width: 800px) {
+      .stats,
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid .box:last-child {
+        grid-column: span 2;
+      }
+      .box,
+      .tile {
+        padding: 12px;
+      }
+      .head small {
+        display: none;
+      }
+      .controls button {
+        padding: 6px 9px;
+      }
+      input {
+        flex-basis: 100%;
+        order: 1;
+      }
+      .wave {
+        padding: 8px;
+      }
+      .badge {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <header>
+    <div class="head">
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="#6ff2cc"
+        stroke-width="2.5"
+      >
+        <path d="M2 24h6V8h6v16h6V8h6v16h5" /></svg
+      >AccelScope <small>STREAM TRACE</small
+      ><span class="badge">CXXRTL · blend_u32</span>
+    </div>
+  </header>
+  <main>
+    <div class="row">
+      <div>
+        <h1>串流波形檢視器</h1>
+        <p class="note" id="subtitle"></p>
+      </div>
+      <label>選擇架構　<select id="pick"></select></label>
+    </div>
+    <section id="stats" class="stats"></section>
+    <section class="box">
+      <div class="controls">
+        <button id="play">▶ 播放</button
+        ><button id="prev" aria-label="上一週期">←</button><b id="pos"></b
+        ><button id="next" aria-label="下一週期">→</button>
+        <input
+          type="range"
+          id="cursor"
+          value="12"
+          min="0"
+          max="127"
+          aria-label="目前週期"
+        />
+        <button id="hold">下一次停頓</button
+        ><button id="partial">下一次尾批</button
+        ><button id="flush">下一次重設</button>
+      </div>
+      <div class="wave">
+        <div class="row">
+          <span>點選波形移動游標 · 上升緣前的訊號</span
+          ><span class="legend"
+            ><span><i style="background: #7ee7d3"></i>完成傳輸</span
+            ><span><i style="background: #f2b065"></i>停頓</span
+            ><span><i style="background: #d294f4"></i>重設</span></span
+          >
+        </div>
+        <div class="scroll" id="waves"></div>
+      </div>
+      <div id="cards" class="grid" aria-live="polite"></div>
+      <p class="note" id="coverage"></p>
+    </section>
+    <p class="foot">
+      每個架構模擬 4,096 個週期，波形只保存前 128 個。ID
+      由測試程式追蹤，並非硬體輸出。資料值顯示第 0 通道；遮罩的最低位對應通道
+      0。計數單位為資料拍，一拍可含多個元素。模擬使用固定種子，無實體板卡量測。
+    </p>
+  </main>
+  <script id="data" type="application/json">
+    __TRACE__
+  </script>
+  <script>
+    const D = JSON.parse(document.getElementById("data").textContent),
+      $ = (s) => document.getElementById(s);
+    let t = 12,
+      run = D.runs.at(-1),
+      timer = null;
+    const number = (x) => x.toLocaleString("en-US"),
+      hex = (x) => "0x" + x.toString(16).toUpperCase().padStart(8, "0");
+    const sum = (k) => number(D.runs.reduce((n, r) => n + r[k], 0)),
+      tile = (title, x, sub) =>
+        `<div class="tile"><small>${title}</small><div class="big">${number(x)}</div><small>${sub}</small></div>`;
+    $("pick").innerHTML = D.runs
+      .map((r, i) => `<option value="${i}">${r.name}</option>`)
+      .join("");
+    $("pick").value = D.runs.length - 1;
+    $("subtitle").textContent =
+      `${D.runs.length} 個架構 · ${sum("cycles")} 個模擬週期 · ${sum("received")} 拍輸出與 C 參考值一致`;
+    const flag = (name, cls = "") => `<span class="flag ${cls}">${name}</span>`;
+    const line = (name, x) =>
+      `<div class="line"><span>${name}</span><b>${x}</b></div>`;
+    const event = (r) =>
+      r[0] ? "reset" : r[3] && !r[4] ? "stall" : r[3] && r[4] ? "sent" : "idle";
+    const palette = {
+      sent: "#7ee7d3",
+      stall: "#f2b065",
+      reset: "#d294f4",
+      idle: "#879eb0",
+    };
+    function render() {
+      const T = run.trace,
+        q = T[t],
+        start = Math.max(0, Math.min(t - 11, T.length - 24)),
+        end = start + 24;
+      $("pos").textContent = "T " + t;
+      $("cursor").value = t;
+      $("stats").innerHTML =
+        tile(
+          "已接收輸入",
+          run.sent,
+          run.lanes + " 通道 · " + run.depth + " 級管線",
+        ) +
+        tile("已核對輸出", run.received, run.packets + " 個完整封包") +
+        tile("重設時丟棄", run.canceled, run.resets + " 個重設週期") +
+        tile("輸出停頓週期", run.stalls, run.partial + " 拍未滿通道");
+      const x = (i) => 140 + (i - start) * 39;
+      let g =
+        '<svg class="plot" viewBox="0 0 1090 338" font-family="Consolas,monospace" font-size="13" fill="#bcd3df">';
+      for (let i = start; i < end; i++) {
+        const color = palette[event(T[i])];
+        g += `<rect x="${x(i)}" y="28" width="39" height="300" fill="${color}" opacity="${i === t ? 0.24 : 0.065}"/><path d="M${x(i)} 28 V328" stroke="#355061" stroke-width=".75"/><text text-anchor="middle" x="${x(i) + 19}" y="20" fill="${i === t ? "white" : color}">${i}</text>`;
+      }
+      [0, 1, 2, 10, 3, 4, 5].forEach((k, j) => {
+        const y = 41 + j * 31,
+          high = (i) => y + (T[i][k] ? 0 : 15);
+        let path = "M" + x(start) + " " + high(start);
+        for (let i = start; i < end; i++)
+          path += " V" + high(i) + " H" + x(i + 1);
+        g += `<text x="10" y="${y + 12}">${D.fields[k]}</text><path d="${path}" fill="none" stroke="${j === 0 ? "#d294f4" : j < 4 ? "#8bc3ff" : "#7ee7d3"}" stroke-width="2"/>`;
+      });
+      [7, 8].forEach((k, j) => {
+        const y = 254 + j * 36;
+        g += `<text x="10" y="${y + 17}">${D.fields[k]}</text>`;
+        for (let i = start; i < end; i++) {
+          let v = T[i][k];
+          if (v)
+            g += `<rect x="${x(i) + 1}" y="${y}" width="37" height="25" rx="4" fill="${j ? palette[event(T[i])] : "#8bc3ff"}" opacity=".2"/><text text-anchor="middle" x="${x(i) + 19}" y="${y + 17}" fill="#fff">${v}</text>`;
+        }
+      });
+      g += `<rect x="${x(t)}" y="27" width="39" height="302" stroke="#ffffff" fill="none" stroke-width="1.5" rx="3"/>`;
+      $("waves").innerHTML = g + "</svg>";
+      const svg = $("waves").firstChild;
+      svg.onclick = (e) => {
+        let v =
+          ((e.clientX - svg.getBoundingClientRect().left) * 1090) /
+          svg.getBoundingClientRect().width;
+        if (v >= 140 && v < 1076) go(start + Math.floor((v - 140) / 39));
+      };
+      const w = $("waves"),
+        center = ((x(t) + 20) * svg.clientWidth) / 1090;
+      if (
+        center < w.scrollLeft + 18 ||
+        center > w.scrollLeft + w.clientWidth - 18
+      )
+        w.scrollLeft = center - w.clientWidth / 2;
+      const ev = event(q),
+        mask = (m) => m.toString(2).padStart(run.lanes, "0");
+      const msg = {
+        reset: "重設有效，介面禁止交握。管線內尚未送出的資料將於此上升緣清除。",
+        stall:
+          "下游沒有就緒。整條管線暫停，輸出資料、遮罩和封包結尾維持不變，上游也不能送入新資料。",
+        sent: q[5]
+          ? "輸出端接受封包最後一拍。遮罩標示有效通道，未啟用的通道不屬於這個封包。"
+          : "下游在本週期接受輸出資料。上游可同時送入新資料。",
+        idle: "此時輸出無有效資料，管線仍可前進。沒有輸入時會送入空拍。",
+      };
+      $("cards").innerHTML =
+        `<div class="box"><div class="row"><h2>輸入端</h2>${flag(q[1] && q[2] ? "接收" : q[1] ? "等待" : "空拍", q[1] && !q[2] ? "stall" : "")}</div>${line("資料 ID", q[7] || "—") + line("有效遮罩", q[1] ? mask(q[11]) : "—") + line("封包結尾", q[10])}</div><div class="box"><div class="row"><h2>輸出端</h2>${flag({ sent: "送出", reset: "清除", stall: "保持", idle: "空拍" }[ev], ev)}</div>${line("資料 ID", q[8] || "—") + line("有效遮罩", q[3] ? mask(q[6]) : "—") + line("通道 0", q[3] ? hex(q[9]) : "—")}</div><div class="box"><h2>T ${t} · ${{ sent: "完成傳輸", reset: "同步重設", stall: "下游背壓", idle: "等待有效輸出" }[ev]}</h2><p id="cause">${msg[ev]}</p></div>`;
+      $("coverage").textContent =
+        `全程核對　${number(run.sent)} 拍輸入 = ${number(run.received)} 拍輸出 + ${run.canceled} 拍因重設清除。測試結束時管線已排空。`;
+    }
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      $("play").textContent = "▶ 播放";
+    }
+    function go(i) {
+      stop();
+      t = Math.min(127, Math.max(0, i));
+      render();
+    }
+    $("play").onclick = () => {
+      if (timer) {
+        stop();
+        return;
+      }
+      if (t === 127) t = -1;
+      $("play").textContent = "Ⅱ 暫停";
+      timer = setInterval(() => {
+        t++;
+        render();
+        if (t === 127) stop();
+      }, 380);
+    };
+    $("pick").onchange = () => {
+      run = D.runs[+$("pick").value];
+      go(t);
+    };
+    $("cursor").oninput = () => go(+$("cursor").value);
+    $("prev").onclick = () => go(t - 1);
+    $("next").onclick = () => go(t + 1);
+    for (const [id, f] of [
+      ["flush", (r) => r[0]],
+      ["hold", (r) => r[3] && !r[4]],
+      ["partial", (r) => r[3] && r[4] && r[5]],
+    ]) {
+      $(id).onclick = () => {
+        for (let j = 1; j <= 128; j++) {
+          const i = (t + j) % 128;
+          if (
+            f(run.trace[i]) &&
+            (id === "partial" || !i || !f(run.trace[i - 1]))
+          ) {
+            go(i);
+            break;
+          }
+        }
+      };
+    }
+    render();
+  </script>
+</html>

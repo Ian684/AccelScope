@@ -1,0 +1,37 @@
+{
+  "yosys": "0.71.188-dev.1267",
+  "nextpnr": "0.12.0-dev.870",
+  "args": [
+    "--hx8k",
+    "--package",
+    "ct256",
+    "--json",
+    "design.json",
+    "--report",
+    "timing.json",
+    "--seed",
+    "17",
+    "--freq",
+    "150",
+    "--timing-allow-fail",
+    "--pcf-allow-unconstrained",
+    "--quiet"
+  ],
+  "name": "x4_staged",
+  "lanes": 4,
+  "depth": 3,
+  "verified": true,
+  "protocol_steps": 7,
+  "fmax": 132.64358520507812,
+  "lut": 589,
+  "ff": 658,
+  "carry": 248,
+  "cells": {
+    "SB_CARRY": 248,
+    "SB_DFFE": 652,
+    "SB_DFFESR": 6,
+    "SB_LUT4": 589
+  },
+  "logic_cells": 1191,
+  "sha256": "e392d52ebe70542f2db836fc0540c299817c7cdf5db9cf4f8b5907709a21f786"
+}

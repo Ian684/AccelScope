@@ -1,0 +1,2078 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
+  <title>AccelScope · 架構探索</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #142b3a;
+      background: #f1f5f7;
+      font:
+        14px/1.5 "Segoe UI",
+        "Microsoft JhengHei",
+        sans-serif;
+      --line: #dce5e9;
+      --teal: #007661;
+      --slate: #536b7b;
+    }
+    header {
+      background: #102738;
+      color: white;
+    }
+    main,
+    .head {
+      width: min(1220px, 94%);
+      margin: auto;
+    }
+    .head,
+    .flex,
+    .spread {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .head {
+      height: 64px;
+      font:
+        600 21px "Segoe UI",
+        sans-serif;
+    }
+    .head small {
+      color: #a9c5d6;
+      font: 12px Consolas;
+      letter-spacing: 1px;
+    }
+    .chip {
+      margin-left: auto;
+      color: #7bf2d4;
+      font: 13px Consolas;
+    }
+    main {
+      padding: 24px 0;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 25px;
+    }
+    h2 {
+      font-size: 17px;
+    }
+    h3 {
+      font-size: 14px;
+    }
+    small,
+    .note {
+      font-size: 12px;
+      color: var(--slate);
+    }
+    .spread {
+      justify-content: space-between;
+    }
+    code,
+    .mono,
+    .big {
+      font-family: Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+    .panel,
+    .controls,
+    .tile {
+      border-radius: 13px;
+      background: white;
+      border: 1px solid var(--line);
+      padding: 18px;
+      min-width: 0;
+    }
+    .controls {
+      margin: 18px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 13px 17px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    input {
+      accent-color: #007661;
+    }
+    select,
+    button {
+      font: inherit;
+      border: 1px solid #cedce2;
+      color: inherit;
+      padding: 7px 11px;
+      background: white;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      border-color: #007661;
+    }
+    button[aria-pressed="true"] {
+      background: #14354b;
+      color: white;
+      border-color: #14354b;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .big {
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: -0.8px;
+      margin: 5px 0;
+    }
+    .tile:first-child {
+      background: #113346;
+      color: white;
+    }
+    .tile:first-child .big {
+      color: #70ebce;
+    }
+    .tile:first-child small {
+      color: #bfdae3;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .dot {
+      height: 9px;
+      width: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      background: var(--teal);
+      margin-right: 5px;
+    }
+    .muted {
+      background: #aabdc8;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    svg.plot {
+      width: 100%;
+      min-width: 530px;
+      display: block;
+    }
+    .graph-point {
+      cursor: pointer;
+    }
+    .graph-point:hover circle,
+    .graph-point:focus circle {
+      stroke-width: 4;
+      stroke: #f68b37;
+    }
+    .line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--line);
+      padding: 7px 0;
+    }
+    .line b {
+      font-family: Consolas, monospace;
+    }
+    .foot {
+      margin: 14px 0 10px;
+      color: var(--slate);
+      font-size: 12px;
+    }
+    .notice {
+      padding: 11px 14px;
+      background: #fff4e7;
+      border-radius: 7px;
+      color: #82420f;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .pass {
+      background: #e4f6f0;
+      color: #026952;
+    }
+    .accent {
+      color: #007661;
+    }
+    .warn {
+      color: #a55018;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    td,
+    th {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: right;
+    }
+    th {
+      background: #f2f7fa;
+      color: var(--slate);
+      font-size: 12px;
+      position: sticky;
+      top: 0;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    td button {
+      font: 600 13px Consolas;
+      padding: 4px 8px;
+      border-color: transparent;
+      background: transparent;
+    }
+    tbody tr {
+      cursor: pointer;
+    }
+    tr:hover {
+      background: #f3fafa;
+    }
+    tr.selected {
+      background: #e2f6f0;
+      box-shadow: inset 3px 0 #008571;
+    }
+    pre {
+      overflow: auto;
+      padding: 15px;
+      border-radius: 9px;
+      background: #132e40;
+      color: #a7f5de;
+      font:
+        13px/1.65 Consolas,
+        monospace;
+    }
+    #reset {
+      margin-left: auto;
+    }
+    #rtl {
+      margin-top: 14px;
+    }
+    #rtl summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #rtl p {
+      margin: 10px 0;
+    }
+    #rowswrap {
+      max-height: 420px;
+      margin-top: 12px;
+    }
+    .modes {
+      display: flex;
+      gap: 4px;
+    }
+    .legend {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+    @media (max-width: 840px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+      .controls {
+        gap: 12px;
+      }
+      .head small {
+        display: none;
+      }
+      .big {
+        font-size: 20px;
+      }
+      .panel,
+      .tile {
+        padding: 13px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      .chip {
+        font-size: 11px;
+      }
+      #reset {
+        margin: 0;
+      }
+    }
+  </style>
+  <header>
+    <div class="head">
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="#6ff2cc"
+        stroke-width="2.5"
+      >
+        <path d="M2 24h6V8h6v16h6V8h6v16h5" /></svg
+      >AccelScope <small>DESIGN SPACE EXPLORER</small
+      ><span class="chip">iCE40 HX8K · CT256</span>
+    </div>
+  </header>
+  <main>
+    <div class="spread">
+      <div>
+        <h1>FPGA 架構探索</h1>
+        <p class="note" id="intro"></p>
+      </div>
+      <div class="modes">
+        <button id="host" aria-pressed="true">主機往返</button
+        ><button id="resident" aria-pressed="false">資料常駐</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label
+        >核心 LUT4 上限 <input id="lut" type="range" min="0" step="1" /><b
+          class="mono"
+          id="budget"
+        ></b
+      ></label>
+      <label
+        >每個緩衝區的 Bank 上限
+        <select id="banks">
+          <option>1</option>
+          <option>2</option>
+          <option>4</option>
+          <option selected>8</option>
+        </select></label
+      >
+      <label><input id="strict" type="checkbox" />僅顯示達標時脈</label>
+      <label><input id="front" type="checkbox" />僅 Pareto 前緣</label>
+      <button id="reset">重設</button>
+    </div>
+    <div id="empty" hidden class="panel">
+      沒有符合限制的架構。請放寬資源上限，或取消時脈達標篩選。
+    </div>
+    <div id="results">
+      <section class="cards" id="cards"></section>
+      <div class="layout">
+        <section class="panel">
+          <div class="spread">
+            <h2>面積與效能取捨</h2>
+            <div class="legend">
+              <span><i class="dot"></i>Pareto</span
+              ><span><i class="dot muted"></i>其他</span
+              ><span class="warn">◎ 選取</span>
+            </div>
+          </div>
+          <p class="note">
+            橫軸為核心 LUT4 數，縱軸為估計吞吐量（百萬元素 /
+            秒）。越靠左上越好。
+          </p>
+          <div class="scroll" id="graph"></div>
+          <p class="note">
+            點選圖中圓點或下方表格查看實作。前緣同時考慮時間、LUT4、FF 與 Bank
+            數。
+          </p>
+        </section>
+        <section class="panel" id="detail"></section>
+      </div>
+      <section class="panel">
+        <div class="spread">
+          <h2>排程比較</h2>
+          <span id="counter" class="note"></span>
+        </div>
+        <div class="scroll" id="rowswrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核心</th>
+                <th>Bank</th>
+                <th>II</th>
+                <th>深度</th>
+                <th>LUT4</th>
+                <th>FF</th>
+                <th>佈線 MHz</th>
+                <th>採用 MHz</th>
+                <th>估計時間</th>
+                <th>加速比</th>
+                <th>前緣</th>
+              </tr>
+            </thead>
+            <tbody id="table"></tbody>
+          </table>
+        </div>
+        <details id="rtl">
+          <summary>查看串流核心的 SystemVerilog</summary>
+          <p class="note mono" id="sha"></p>
+          <button id="save">下載 kernel.sv</button>
+          <pre id="code"></pre>
+        </details>
+      </section>
+    </div>
+    <div class="foot" id="notes"></div>
+  </main>
+  <script id="data" type="application/json">
+    {
+  "design": {
+    "cpu_source": "gcc (tdm64-1) 10.3.0 / -O3 / warm median of seven / N=1048576",
+    "kernels": {
+      "blend_u32:3": {
+        "cpu_ns": 0.102106458,
+        "depth": 1,
+        "ii": 1,
+        "lanes": 1,
+        "samples_ns": [
+          0.102988587,
+          0.101671036,
+          0.102106458,
+          0.101024822,
+          0.102106458,
+          0.102827463,
+          0.101671036
+        ]
+      }
+    },
+    "launch_us": 8.0,
+    "link_gbs": 8.0,
+    "memory_gbs": 16.0,
+    "mhz": 150.0,
+    "n": 1048576
+  },
+  "feedback": {
+    "nextpnr": "0.12.0-dev.870",
+    "results": [
+      {
+        "carry": 62,
+        "depth": 1,
+        "ff": 35,
+        "fmax": 130.82156372070312,
+        "lanes": 1,
+        "logic_cells": 205,
+        "lut": 98,
+        "name": "x1_flat",
+        "protocol_steps": 5,
+        "sha256": "6676794541f1a947ded13aaedc55e26c15da35ed174c769c68e687d50b577460",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=1.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [31:0] a,b, input wire [0:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [31:0] y, output wire [0:0] out_keep);\n  reg [0:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[0] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[0];\n  assign out_last = out_valid && last_pipe[0];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c1;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 \u003c= (((x0 + x1) ^ 32'd2654435769) - (x0 ^ x1));\n    assign y[32*i+:32]=r0;\n  end endgenerate\n  reg [0:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 1) | keep;\n  assign out_keep=v[0-:1];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [31:0] a,b, input wire [0:0] keep,\n              output wire [31:0] y, output wire [0:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      },
+      {
+        "carry": 62,
+        "depth": 3,
+        "ff": 169,
+        "fmax": 138.42745971679688,
+        "lanes": 1,
+        "logic_cells": 309,
+        "lut": 151,
+        "name": "x1_staged",
+        "protocol_steps": 7,
+        "sha256": "efb9e6693d0cb6bfe14b49516f1346e3e3f59615d68656bbe0a7efdbefdb4464",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=3.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [31:0] a,b, input wire [0:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [31:0] y, output wire [0:0] out_keep);\n  reg [2:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[2] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[2];\n  assign out_last = out_valid && last_pipe[2];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c1;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 \u003c= x0 + x1;\n    reg [31:0] r1;\n    always @(posedge clk) if (advance) r1 \u003c= 32'd2654435769;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 \u003c= r0 ^ r1;\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 \u003c= x0 ^ x1;\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 \u003c= r3;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 \u003c= r2 - r4;\n    assign y[32*i+:32]=r5;\n  end endgenerate\n  reg [2:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 1) | keep;\n  assign out_keep=v[2-:1];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [31:0] a,b, input wire [0:0] keep,\n              output wire [31:0] y, output wire [0:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      },
+      {
+        "carry": 90,
+        "depth": 5,
+        "ff": 305,
+        "fmax": 163.63934326171875,
+        "lanes": 1,
+        "logic_cells": 481,
+        "lut": 215,
+        "name": "x1_split16",
+        "protocol_steps": 9,
+        "sha256": "bd6a2ba73b3122d2b2147e8324f34e94c6760b7c0576fa65bd7c4771168ef351",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=5.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [31:0] a,b, input wire [0:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [31:0] y, output wire [0:0] out_keep);\n  reg [4:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[4] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[4];\n  assign out_last = out_valid && last_pipe[4];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c1;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    wire [31:0] w0 = x0;\n    wire [31:0] w1 = x1;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 \u003c= {1'b0,w0[15:0]} + {1'b0,w1[15:0]};\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 \u003c= w0[31:16] + w1[31:16];\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 \u003c= w0[31:16] + w1[31:16] + 16'd1;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 \u003c= {(r2[16] ? r4[15:0] : r3[15:0]), r2[15:0]};\n    reg [31:0] r6;\n    always @(posedge clk) if (advance) r6 \u003c= 32'd2654435769;\n    reg [31:0] r7;\n    always @(posedge clk) if (advance) r7 \u003c= r6;\n    reg [31:0] r8;\n    always @(posedge clk) if (advance) r8 \u003c= r5 ^ r7;\n    wire [31:0] w9 = r8;\n    reg [31:0] r10;\n    always @(posedge clk) if (advance) r10 \u003c= x0 ^ x1;\n    reg [31:0] r11;\n    always @(posedge clk) if (advance) r11 \u003c= r10;\n    reg [31:0] r12;\n    always @(posedge clk) if (advance) r12 \u003c= r11;\n    wire [31:0] w13 = r12;\n    reg [31:0] r14;\n    always @(posedge clk) if (advance) r14 \u003c= {1'b0,w9[15:0]} - {1'b0,w13[15:0]};\n    reg [31:0] r15;\n    always @(posedge clk) if (advance) r15 \u003c= w9[31:16] - w13[31:16];\n    reg [31:0] r16;\n    always @(posedge clk) if (advance) r16 \u003c= w9[31:16] - w13[31:16] - 16'd1;\n    reg [31:0] r17;\n    always @(posedge clk) if (advance) r17 \u003c= {(r14[16] ? r16[15:0] : r15[15:0]), r14[15:0]};\n    assign y[32*i+:32]=r17;\n  end endgenerate\n  reg [4:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 1) | keep;\n  assign out_keep=v[4-:1];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [31:0] a,b, input wire [0:0] keep,\n              output wire [31:0] y, output wire [0:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      },
+      {
+        "carry": 124,
+        "depth": 1,
+        "ff": 68,
+        "fmax": 125.6439208984375,
+        "lanes": 2,
+        "logic_cells": 399,
+        "lut": 191,
+        "name": "x2_flat",
+        "protocol_steps": 5,
+        "sha256": "3c4ae940b744a8203626c513b8d0ead6ffd8b897a898db3599acd957de7c7d9f",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=1.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [63:0] a,b, input wire [1:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [63:0] y, output wire [1:0] out_keep);\n  reg [0:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[0] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[0];\n  assign out_last = out_valid && last_pipe[0];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c2;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 \u003c= (((x0 + x1) ^ 32'd2654435769) - (x0 ^ x1));\n    assign y[32*i+:32]=r0;\n  end endgenerate\n  reg [1:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 2) | keep;\n  assign out_keep=v[1-:2];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [63:0] a,b, input wire [1:0] keep,\n              output wire [63:0] y, output wire [1:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      },
+      {
+        "carry": 124,
+        "depth": 3,
+        "ff": 332,
+        "fmax": 138.42745971679688,
+        "lanes": 2,
+        "logic_cells": 603,
+        "lut": 297,
+        "name": "x2_staged",
+        "protocol_steps": 7,
+        "sha256": "285c211d8a96c08fac36a0e9326cd11b2c52b17d6678d8673e95a63aa4baff6e",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=3.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [63:0] a,b, input wire [1:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [63:0] y, output wire [1:0] out_keep);\n  reg [2:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[2] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[2];\n  assign out_last = out_valid && last_pipe[2];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c2;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 \u003c= x0 + x1;\n    reg [31:0] r1;\n    always @(posedge clk) if (advance) r1 \u003c= 32'd2654435769;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 \u003c= r0 ^ r1;\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 \u003c= x0 ^ x1;\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 \u003c= r3;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 \u003c= r2 - r4;\n    assign y[32*i+:32]=r5;\n  end endgenerate\n  reg [5:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 2) | keep;\n  assign out_keep=v[5-:2];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [63:0] a,b, input wire [1:0] keep,\n              output wire [63:0] y, output wire [1:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      },
+      {
+        "carry": 180,
+        "depth": 5,
+        "ff": 600,
+        "fmax": 145.92149353027344,
+        "lanes": 2,
+        "logic_cells": 943,
+        "lut": 425,
+        "name": "x2_split16",
+        "protocol_steps": 9,
+        "sha256": "29a3aa7fa27e41e9dc498f6378553f227997a9fddc69d4ca3ca18e35cbd64153",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=5.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [63:0] a,b, input wire [1:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [63:0] y, output wire [1:0] out_keep);\n  reg [4:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[4] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[4];\n  assign out_last = out_valid && last_pipe[4];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c2;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    wire [31:0] w0 = x0;\n    wire [31:0] w1 = x1;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 \u003c= {1'b0,w0[15:0]} + {1'b0,w1[15:0]};\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 \u003c= w0[31:16] + w1[31:16];\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 \u003c= w0[31:16] + w1[31:16] + 16'd1;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 \u003c= {(r2[16] ? r4[15:0] : r3[15:0]), r2[15:0]};\n    reg [31:0] r6;\n    always @(posedge clk) if (advance) r6 \u003c= 32'd2654435769;\n    reg [31:0] r7;\n    always @(posedge clk) if (advance) r7 \u003c= r6;\n    reg [31:0] r8;\n    always @(posedge clk) if (advance) r8 \u003c= r5 ^ r7;\n    wire [31:0] w9 = r8;\n    reg [31:0] r10;\n    always @(posedge clk) if (advance) r10 \u003c= x0 ^ x1;\n    reg [31:0] r11;\n    always @(posedge clk) if (advance) r11 \u003c= r10;\n    reg [31:0] r12;\n    always @(posedge clk) if (advance) r12 \u003c= r11;\n    wire [31:0] w13 = r12;\n    reg [31:0] r14;\n    always @(posedge clk) if (advance) r14 \u003c= {1'b0,w9[15:0]} - {1'b0,w13[15:0]};\n    reg [31:0] r15;\n    always @(posedge clk) if (advance) r15 \u003c= w9[31:16] - w13[31:16];\n    reg [31:0] r16;\n    always @(posedge clk) if (advance) r16 \u003c= w9[31:16] - w13[31:16] - 16'd1;\n    reg [31:0] r17;\n    always @(posedge clk) if (advance) r17 \u003c= {(r14[16] ? r16[15:0] : r15[15:0]), r14[15:0]};\n    assign y[32*i+:32]=r17;\n  end endgenerate\n  reg [9:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 2) | keep;\n  assign out_keep=v[9-:2];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [63:0] a,b, input wire [1:0] keep,\n              output wire [63:0] y, output wire [1:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      },
+      {
+        "carry": 248,
+        "depth": 1,
+        "ff": 134,
+        "fmax": 130.82156372070312,
+        "lanes": 4,
+        "logic_cells": 787,
+        "lut": 377,
+        "name": "x4_flat",
+        "protocol_steps": 5,
+        "sha256": "3bce054d8832f8e43f985c8fc0b24b058a16a149ff3cf0040ee45b06a6988c9a",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=1.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [127:0] a,b, input wire [3:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [127:0] y, output wire [3:0] out_keep);\n  reg [0:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[0] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[0];\n  assign out_last = out_valid && last_pipe[0];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c4;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 \u003c= (((x0 + x1) ^ 32'd2654435769) - (x0 ^ x1));\n    assign y[32*i+:32]=r0;\n  end endgenerate\n  reg [3:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 4) | keep;\n  assign out_keep=v[3-:4];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [127:0] a,b, input wire [3:0] keep,\n              output wire [127:0] y, output wire [3:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      },
+      {
+        "carry": 248,
+        "depth": 3,
+        "ff": 658,
+        "fmax": 132.64358520507812,
+        "lanes": 4,
+        "logic_cells": 1191,
+        "lut": 589,
+        "name": "x4_staged",
+        "protocol_steps": 7,
+        "sha256": "e392d52ebe70542f2db836fc0540c299817c7cdf5db9cf4f8b5907709a21f786",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=3.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [127:0] a,b, input wire [3:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [127:0] y, output wire [3:0] out_keep);\n  reg [2:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[2] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[2];\n  assign out_last = out_valid && last_pipe[2];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c4;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 \u003c= x0 + x1;\n    reg [31:0] r1;\n    always @(posedge clk) if (advance) r1 \u003c= 32'd2654435769;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 \u003c= r0 ^ r1;\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 \u003c= x0 ^ x1;\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 \u003c= r3;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 \u003c= r2 - r4;\n    assign y[32*i+:32]=r5;\n  end endgenerate\n  reg [11:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 4) | keep;\n  assign out_keep=v[11-:4];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [127:0] a,b, input wire [3:0] keep,\n              output wire [127:0] y, output wire [3:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      },
+      {
+        "carry": 360,
+        "depth": 5,
+        "ff": 1190,
+        "fmax": 145.92149353027344,
+        "lanes": 4,
+        "logic_cells": 1867,
+        "lut": 845,
+        "name": "x4_split16",
+        "protocol_steps": 9,
+        "sha256": "3248fa3209dc87de546f5da1aed587588c916f311c574724aa846794416e6734",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=5.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [127:0] a,b, input wire [3:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [127:0] y, output wire [3:0] out_keep);\n  reg [4:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[4] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[4];\n  assign out_last = out_valid && last_pipe[4];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c4;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    wire [31:0] w0 = x0;\n    wire [31:0] w1 = x1;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 \u003c= {1'b0,w0[15:0]} + {1'b0,w1[15:0]};\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 \u003c= w0[31:16] + w1[31:16];\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 \u003c= w0[31:16] + w1[31:16] + 16'd1;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 \u003c= {(r2[16] ? r4[15:0] : r3[15:0]), r2[15:0]};\n    reg [31:0] r6;\n    always @(posedge clk) if (advance) r6 \u003c= 32'd2654435769;\n    reg [31:0] r7;\n    always @(posedge clk) if (advance) r7 \u003c= r6;\n    reg [31:0] r8;\n    always @(posedge clk) if (advance) r8 \u003c= r5 ^ r7;\n    wire [31:0] w9 = r8;\n    reg [31:0] r10;\n    always @(posedge clk) if (advance) r10 \u003c= x0 ^ x1;\n    reg [31:0] r11;\n    always @(posedge clk) if (advance) r11 \u003c= r10;\n    reg [31:0] r12;\n    always @(posedge clk) if (advance) r12 \u003c= r11;\n    wire [31:0] w13 = r12;\n    reg [31:0] r14;\n    always @(posedge clk) if (advance) r14 \u003c= {1'b0,w9[15:0]} - {1'b0,w13[15:0]};\n    reg [31:0] r15;\n    always @(posedge clk) if (advance) r15 \u003c= w9[31:16] - w13[31:16];\n    reg [31:0] r16;\n    always @(posedge clk) if (advance) r16 \u003c= w9[31:16] - w13[31:16] - 16'd1;\n    reg [31:0] r17;\n    always @(posedge clk) if (advance) r17 \u003c= {(r14[16] ? r16[15:0] : r15[15:0]), r14[15:0]};\n    assign y[32*i+:32]=r17;\n  end endgenerate\n  reg [19:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 4) | keep;\n  assign out_keep=v[19-:4];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [127:0] a,b, input wire [3:0] keep,\n              output wire [127:0] y, output wire [3:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      },
+      {
+        "carry": 496,
+        "depth": 1,
+        "ff": 266,
+        "fmax": 120.4529037475586,
+        "lanes": 8,
+        "logic_cells": 1563,
+        "lut": 749,
+        "name": "x8_flat",
+        "protocol_steps": 5,
+        "sha256": "0939573cdd9bde00ad395ee033daf501fe211a81ab4bcea4b01d8c8d3ae1e861",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=1.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [255:0] a,b, input wire [7:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [255:0] y, output wire [7:0] out_keep);\n  reg [0:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[0] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[0];\n  assign out_last = out_valid && last_pipe[0];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c8;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 \u003c= (((x0 + x1) ^ 32'd2654435769) - (x0 ^ x1));\n    assign y[32*i+:32]=r0;\n  end endgenerate\n  reg [7:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 8) | keep;\n  assign out_keep=v[7-:8];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [255:0] a,b, input wire [7:0] keep,\n              output wire [255:0] y, output wire [7:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      },
+      {
+        "carry": 496,
+        "depth": 3,
+        "ff": 1310,
+        "fmax": 132.64358520507812,
+        "lanes": 8,
+        "logic_cells": 2367,
+        "lut": 1173,
+        "name": "x8_staged",
+        "protocol_steps": 7,
+        "sha256": "db87113f46378a0a72b7a7d7b6ab9ec64d856e74e123c4f7ba8a2dffed6d8c83",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=3.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [255:0] a,b, input wire [7:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [255:0] y, output wire [7:0] out_keep);\n  reg [2:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[2] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[2];\n  assign out_last = out_valid && last_pipe[2];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c8;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 \u003c= x0 + x1;\n    reg [31:0] r1;\n    always @(posedge clk) if (advance) r1 \u003c= 32'd2654435769;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 \u003c= r0 ^ r1;\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 \u003c= x0 ^ x1;\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 \u003c= r3;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 \u003c= r2 - r4;\n    assign y[32*i+:32]=r5;\n  end endgenerate\n  reg [23:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 8) | keep;\n  assign out_keep=v[23-:8];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [255:0] a,b, input wire [7:0] keep,\n              output wire [255:0] y, output wire [7:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      },
+      {
+        "carry": 720,
+        "depth": 5,
+        "ff": 2370,
+        "fmax": 147.1237335205078,
+        "lanes": 8,
+        "logic_cells": 3715,
+        "lut": 1685,
+        "name": "x8_split16",
+        "protocol_steps": 9,
+        "sha256": "0ce91c8ddd6380bfd96562db4feb6069e3cc48b44792e0ca227f8a294c9b6552",
+        "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=5.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [255:0] a,b, input wire [7:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [255:0] y, output wire [7:0] out_keep);\n  reg [4:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[4] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[4];\n  assign out_last = out_valid && last_pipe[4];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe \u003c= 0;\n      last_pipe \u003c= 0;\n    end else if (advance) begin\n      valid_pipe \u003c= (valid_pipe \u003c\u003c 1) | in_valid;\n      last_pipe \u003c= (last_pipe \u003c\u003c 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i\u003c8;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    wire [31:0] w0 = x0;\n    wire [31:0] w1 = x1;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 \u003c= {1'b0,w0[15:0]} + {1'b0,w1[15:0]};\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 \u003c= w0[31:16] + w1[31:16];\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 \u003c= w0[31:16] + w1[31:16] + 16'd1;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 \u003c= {(r2[16] ? r4[15:0] : r3[15:0]), r2[15:0]};\n    reg [31:0] r6;\n    always @(posedge clk) if (advance) r6 \u003c= 32'd2654435769;\n    reg [31:0] r7;\n    always @(posedge clk) if (advance) r7 \u003c= r6;\n    reg [31:0] r8;\n    always @(posedge clk) if (advance) r8 \u003c= r5 ^ r7;\n    wire [31:0] w9 = r8;\n    reg [31:0] r10;\n    always @(posedge clk) if (advance) r10 \u003c= x0 ^ x1;\n    reg [31:0] r11;\n    always @(posedge clk) if (advance) r11 \u003c= r10;\n    reg [31:0] r12;\n    always @(posedge clk) if (advance) r12 \u003c= r11;\n    wire [31:0] w13 = r12;\n    reg [31:0] r14;\n    always @(posedge clk) if (advance) r14 \u003c= {1'b0,w9[15:0]} - {1'b0,w13[15:0]};\n    reg [31:0] r15;\n    always @(posedge clk) if (advance) r15 \u003c= w9[31:16] - w13[31:16];\n    reg [31:0] r16;\n    always @(posedge clk) if (advance) r16 \u003c= w9[31:16] - w13[31:16] - 16'd1;\n    reg [31:0] r17;\n    always @(posedge clk) if (advance) r17 \u003c= {(r14[16] ? r16[15:0] : r15[15:0]), r14[15:0]};\n    assign y[32*i+:32]=r17;\n  end endgenerate\n  reg [39:0] v;\n  always @(posedge clk) if (advance) v \u003c= (v \u003c\u003c 8) | keep;\n  assign out_keep=v[39-:8];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [255:0] a,b, input wire [7:0] keep,\n              output wire [255:0] y, output wire [7:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n",
+        "verified": true
+      }
+    ],
+    "yosys": "0.71.188-dev.1267"
+  },
+  "loop": {
+    "column": 5,
+    "issues": [],
+    "key": "blend_u32:3",
+    "kind": "stream",
+    "line": 3,
+    "name": "blend_u32",
+    "ops": 4,
+    "reads": {
+      "a": 4,
+      "b": 4
+    },
+    "rtl": {
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "output": "out",
+      "tree": {
+        "a": {
+          "a": {
+            "a": {
+              "port": 0
+            },
+            "b": {
+              "port": 1
+            },
+            "op": "+"
+          },
+          "b": {
+            "constant": 2654435769
+          },
+          "op": "^"
+        },
+        "b": {
+          "a": {
+            "port": 0
+          },
+          "b": {
+            "port": 1
+          },
+          "op": "^"
+        },
+        "op": "-"
+      }
+    },
+    "scalar_bytes": 0,
+    "writes": {
+      "out": 4
+    }
+  },
+  "rows": [
+    {
+      "banks": 8,
+      "core": 11,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 989.915063429919,
+        "cpu": 107.066381303808,
+        "device": 989.915063429919,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.04164744564278528,
+        "total": 2570.779063429919,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 873.84,
+        "cpu": 107.066381303808,
+        "device": 873.84,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.04361681950402492,
+        "total": 2454.704,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 132.41136016845704,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 989.915063429919,
+        "cpu": 107.066381303808,
+        "device": 989.915063429919,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.10729007430332972,
+        "total": 997.915063429919,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 8,
+      "core": 10,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 1097.9632188967867,
+        "cpu": 107.066381303808,
+        "device": 1097.9632188967867,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.039967632308850747,
+        "total": 2678.8272188967867,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 873.8266666666667,
+        "cpu": 107.066381303808,
+        "device": 873.8266666666667,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.043617056420880186,
+        "total": 2454.690666666667,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 119.37922668457031,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 1097.9632188967867,
+        "cpu": 107.066381303808,
+        "device": 1097.9632188967867,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.09680826583962546,
+        "total": 1105.9632188967867,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 8,
+      "core": 9,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 1209.0663738648755,
+        "cpu": 107.066381303808,
+        "device": 1209.0663738648755,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.03837600475867414,
+        "total": 2789.9303738648755,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 873.8133333333334,
+        "cpu": 107.066381303808,
+        "device": 873.8133333333334,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.04361729334030922,
+        "total": 2454.6773333333335,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 108.40761337280274,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 1209.0663738648755,
+        "cpu": 107.066381303808,
+        "device": 1209.0663738648755,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.08797086469804564,
+        "total": 1217.0663738648755,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 4,
+      "core": 11,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 1979.792365749359,
+        "cpu": 107.066381303808,
+        "device": 1979.792365749359,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.030069282263152433,
+        "total": 3560.656365749359,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 1747.6466666666668,
+        "cpu": 107.066381303808,
+        "device": 1747.6466666666668,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.03216645281507525,
+        "total": 3328.510666666667,
+        "transfer": 1572.864
+      },
+      "ii": 2,
+      "mhz": 132.41136016845704,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 1979.792365749359,
+        "cpu": 107.066381303808,
+        "device": 1979.792365749359,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.05386195417017112,
+        "total": 1987.792365749359,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 4,
+      "core": 8,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 1996.1113918774852,
+        "cpu": 107.066381303808,
+        "device": 1996.1113918774852,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.02993209893110585,
+        "total": 3576.975391877485,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 1747.6533333333334,
+        "cpu": 107.066381303808,
+        "device": 1747.6533333333334,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.032166388389086954,
+        "total": 3328.517333333333,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 131.3293441772461,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 1996.1113918774852,
+        "cpu": 107.066381303808,
+        "device": 1996.1113918774852,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.053423368450346675,
+        "total": 2004.1113918774852,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 4,
+      "core": 10,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 2195.9013077932937,
+        "cpu": 107.066381303808,
+        "device": 2195.9013077932937,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.02834869857623355,
+        "total": 3776.7653077932937,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 1747.6333333333334,
+        "cpu": 107.066381303808,
+        "device": 1747.6333333333334,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.03216658166782608,
+        "total": 3328.4973333333337,
+        "transfer": 1572.864
+      },
+      "ii": 2,
+      "mhz": 119.37922668457031,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 2195.9013077932937,
+        "cpu": 107.066381303808,
+        "device": 2195.9013077932937,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.04858038829833567,
+        "total": 2203.9013077932937,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 4,
+      "core": 7,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 2195.9096844600535,
+        "cpu": 107.066381303808,
+        "device": 2195.9096844600535,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.028348635700450965,
+        "total": 3776.7736844600536,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 1747.64,
+        "cpu": 107.066381303808,
+        "device": 1747.64,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.03216651724132163,
+        "total": 3328.504,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 119.37922668457031,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 2195.9096844600535,
+        "cpu": 107.066381303808,
+        "device": 2195.9096844600535,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.04858020365296353,
+        "total": 2203.9096844600535,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 4,
+      "core": 6,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 2226.476299679149,
+        "cpu": 107.066381303808,
+        "device": 2226.476299679149,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.028121043268139353,
+        "total": 3807.340299679149,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 1747.6266666666668,
+        "cpu": 107.066381303808,
+        "device": 1747.6266666666668,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.03216664609458862,
+        "total": 3328.4906666666666,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 117.73940734863281,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 2226.476299679149,
+        "cpu": 107.066381303808,
+        "device": 2226.476299679149,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.0479156486552047,
+        "total": 2234.476299679149,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 4,
+      "core": 9,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 2418.1235232853705,
+        "cpu": 107.066381303808,
+        "device": 2418.1235232853705,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.026773372179928073,
+        "total": 3998.9875232853706,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 1747.62,
+        "cpu": 107.066381303808,
+        "device": 1747.62,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.032166710521609236,
+        "total": 3328.484,
+        "transfer": 1572.864
+      },
+      "ii": 2,
+      "mhz": 108.40761337280274,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 2418.1235232853705,
+        "cpu": 107.066381303808,
+        "device": 2418.1235232853705,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.044130638970443885,
+        "total": 2426.1235232853705,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 2,
+      "core": 11,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 3959.546970388239,
+        "cpu": 107.066381303808,
+        "device": 3959.546970388239,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.019324628060272835,
+        "total": 5540.410970388239,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 3495.26,
+        "cpu": 107.066381303808,
+        "device": 3495.26,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.021092152458018758,
+        "total": 5076.124,
+        "transfer": 1572.864
+      },
+      "ii": 4,
+      "mhz": 132.41136016845704,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 3959.546970388239,
+        "cpu": 107.066381303808,
+        "device": 3959.546970388239,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.02698553592506837,
+        "total": 3967.546970388239,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 2,
+      "core": 8,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 3992.1847115325636,
+        "cpu": 107.066381303808,
+        "device": 3992.1847115325636,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.01921145621466589,
+        "total": 5573.048711532563,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 3495.2733333333335,
+        "cpu": 107.066381303808,
+        "device": 3495.2733333333335,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.02109209705591259,
+        "total": 5076.137333333334,
+        "transfer": 1572.864
+      },
+      "ii": 2,
+      "mhz": 131.3293441772461,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 3992.1847115325636,
+        "cpu": 107.066381303808,
+        "device": 3992.1847115325636,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.026765359358315328,
+        "total": 4000.1847115325636,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 2,
+      "core": 5,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 3992.192325977045,
+        "cpu": 107.066381303808,
+        "device": 3992.192325977045,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.0192114299661304,
+        "total": 5573.056325977045,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 3495.28,
+        "cpu": 107.066381303808,
+        "device": 3495.28,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.021092069354968653,
+        "total": 5076.144,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 131.3293441772461,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 3992.192325977045,
+        "cpu": 107.066381303808,
+        "device": 3992.192325977045,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.026765308409929287,
+        "total": 4000.192325977045,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 2,
+      "core": 4,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 4208.301197148662,
+        "cpu": 107.066381303808,
+        "device": 4208.301197148662,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.01849426949442407,
+        "total": 5789.165197148663,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 3495.266666666667,
+        "cpu": 107.066381303808,
+        "device": 3495.266666666667,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.021092124756929294,
+        "total": 5076.130666666667,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 124.58471374511718,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 4208.301197148662,
+        "cpu": 107.066381303808,
+        "device": 4208.301197148662,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.025393437588427808,
+        "total": 4216.301197148662,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 2,
+      "core": 10,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 4391.777485586307,
+        "cpu": 107.066381303808,
+        "device": 4391.777485586307,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.017926135623942907,
+        "total": 5972.641485586308,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 3495.2466666666664,
+        "cpu": 107.066381303808,
+        "device": 3495.2466666666664,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.02109220786041597,
+        "total": 5076.1106666666665,
+        "transfer": 1572.864
+      },
+      "ii": 4,
+      "mhz": 119.37922668457031,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 4391.777485586307,
+        "cpu": 107.066381303808,
+        "device": 4391.777485586307,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.0243344991092295,
+        "total": 4399.777485586307,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 2,
+      "core": 7,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 4391.794238919827,
+        "cpu": 107.066381303808,
+        "device": 4391.794238919827,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.01792608534105097,
+        "total": 5972.6582389198265,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 3495.26,
+        "cpu": 107.066381303808,
+        "device": 3495.26,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.021092152458018758,
+        "total": 5076.124,
+        "transfer": 1572.864
+      },
+      "ii": 2,
+      "mhz": 119.37922668457031,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 4391.794238919827,
+        "cpu": 107.066381303808,
+        "device": 4391.794238919827,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.024334406449446455,
+        "total": 4399.794238919827,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 2,
+      "core": 6,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 4452.944106025246,
+        "cpu": 107.066381303808,
+        "device": 4452.944106025246,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.017744412719538354,
+        "total": 6033.808106025246,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 3495.2466666666664,
+        "cpu": 107.066381303808,
+        "device": 3495.2466666666664,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.02109220786041597,
+        "total": 5076.1106666666665,
+        "transfer": 1572.864
+      },
+      "ii": 2,
+      "mhz": 117.73940734863281,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 4452.944106025246,
+        "cpu": 107.066381303808,
+        "device": 4452.944106025246,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.024000834522718426,
+        "total": 4460.944106025246,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 2,
+      "core": 3,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 4636.453702309339,
+        "cpu": 107.066381303808,
+        "device": 4636.453702309339,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.017220670782842517,
+        "total": 6217.317702309339,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 3495.2533333333336,
+        "cpu": 107.066381303808,
+        "device": 3495.2533333333336,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.02109218015918098,
+        "total": 5076.117333333334,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 113.07952880859375,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 4636.453702309339,
+        "cpu": 107.066381303808,
+        "device": 4636.453702309339,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.02305252418612159,
+        "total": 4644.453702309339,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 2,
+      "core": 9,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 4836.23782212636,
+        "cpu": 107.066381303808,
+        "device": 4836.23782212636,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.016684538327666844,
+        "total": 6417.10182212636,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 3495.233333333333,
+        "cpu": 107.066381303808,
+        "device": 3495.233333333333,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.02109226326310423,
+        "total": 5076.097333333333,
+        "transfer": 1572.864
+      },
+      "ii": 4,
+      "mhz": 108.40761337280274,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 4836.23782212636,
+        "cpu": 107.066381303808,
+        "device": 4836.23782212636,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.02210180119868921,
+        "total": 4844.23782212636,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 2,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 7119.85801009656,
+        "cpu": 107.066381303808,
+        "device": 7119.85801009656,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012305459383665538,
+        "total": 8700.72201009656,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.533333333334,
+        "cpu": 107.066381303808,
+        "device": 6990.533333333334,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012491123341982668,
+        "total": 8571.397333333334,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 147.2754089355469,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 7119.85801009656,
+        "cpu": 107.066381303808,
+        "device": 7119.85801009656,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.015020835312957868,
+        "total": 7127.85801009656,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 11,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 7919.056179665999,
+        "cpu": 107.066381303808,
+        "device": 7919.056179665999,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.011270240094540697,
+        "total": 9499.920179665998,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.486666666667,
+        "cpu": 107.066381303808,
+        "device": 6990.486666666667,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012491191349827869,
+        "total": 8571.350666666667,
+        "transfer": 1572.864
+      },
+      "ii": 8,
+      "mhz": 132.41136016845704,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 7919.056179665999,
+        "cpu": 107.066381303808,
+        "device": 7919.056179665999,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.013506449163114064,
+        "total": 7927.056179665999,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 8,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 7984.331350842721,
+        "cpu": 107.066381303808,
+        "device": 7984.331350842721,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.011193329291949604,
+        "total": 9565.195350842721,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.513333333333,
+        "cpu": 107.066381303808,
+        "device": 6990.513333333333,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012491152488111362,
+        "total": 8571.377333333334,
+        "transfer": 1572.864
+      },
+      "ii": 4,
+      "mhz": 131.3293441772461,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 7984.331350842721,
+        "cpu": 107.066381303808,
+        "device": 7984.331350842721,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.013396138949183931,
+        "total": 7992.331350842721,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 5,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 7984.346579731684,
+        "cpu": 107.066381303808,
+        "device": 7984.346579731684,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.011193311470912891,
+        "total": 9565.210579731684,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.526666666667,
+        "cpu": 107.066381303808,
+        "device": 6990.526666666667,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012491133057343787,
+        "total": 8571.390666666666,
+        "transfer": 1572.864
+      },
+      "ii": 2,
+      "mhz": 131.3293441772461,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 7984.346579731684,
+        "cpu": 107.066381303808,
+        "device": 7984.346579731684,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.013396113423725224,
+        "total": 7992.346579731684,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 4,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 8416.578314296577,
+        "cpu": 107.066381303808,
+        "device": 8416.578314296577,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.010709377252489926,
+        "total": 9997.442314296577,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.513333333333,
+        "cpu": 107.066381303808,
+        "device": 6990.513333333333,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012491152488111362,
+        "total": 8571.377333333334,
+        "transfer": 1572.864
+      },
+      "ii": 2,
+      "mhz": 124.58471374511718,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 8416.578314296577,
+        "cpu": 107.066381303808,
+        "device": 8416.578314296577,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012708811920249526,
+        "total": 8424.578314296577,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 1,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 8416.586340963493,
+        "cpu": 107.066381303808,
+        "device": 8416.586340963493,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.010709368654237257,
+        "total": 9997.450340963493,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.52,
+        "cpu": 107.066381303808,
+        "device": 6990.52,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012491142772720018,
+        "total": 8571.384,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 124.58471374511718,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 8416.586340963493,
+        "cpu": 107.066381303808,
+        "device": 8416.586340963493,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012708799811714334,
+        "total": 8424.586340963493,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 10,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 8783.529841172334,
+        "cpu": 107.066381303808,
+        "device": 8783.529841172334,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.010330211582513304,
+        "total": 10364.393841172334,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.473333333333,
+        "cpu": 107.066381303808,
+        "device": 6990.473333333333,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.0124912107807768,
+        "total": 8571.337333333333,
+        "transfer": 1572.864
+      },
+      "ii": 8,
+      "mhz": 119.37922668457031,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 8783.529841172334,
+        "cpu": 107.066381303808,
+        "device": 8783.529841172334,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012178356126643244,
+        "total": 8791.529841172334,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 7,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 8783.563347839374,
+        "cpu": 107.066381303808,
+        "device": 8783.563347839374,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.010330178186460795,
+        "total": 10364.427347839373,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.5,
+        "cpu": 107.066381303808,
+        "device": 6990.5,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.01249117191893939,
+        "total": 8571.364,
+        "transfer": 1572.864
+      },
+      "ii": 4,
+      "mhz": 119.37922668457031,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 8783.563347839374,
+        "cpu": 107.066381303808,
+        "device": 8783.563347839374,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012178309712131094,
+        "total": 8791.563347839374,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 6,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 8905.879718717439,
+        "cpu": 107.066381303808,
+        "device": 8905.879718717439,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.010209687980903815,
+        "total": 10486.743718717438,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.486666666667,
+        "cpu": 107.066381303808,
+        "device": 6990.486666666667,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012491191349827869,
+        "total": 8571.350666666667,
+        "transfer": 1572.864
+      },
+      "ii": 4,
+      "mhz": 117.73940734863281,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 8905.879718717439,
+        "cpu": 107.066381303808,
+        "device": 8905.879718717439,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.01201119879136232,
+        "total": 8913.879718717439,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 0,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 8905.905198716597,
+        "cpu": 107.066381303808,
+        "device": 8905.905198716597,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.010209663174136713,
+        "total": 10486.769198716596,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.506666666667,
+        "cpu": 107.066381303808,
+        "device": 6990.506666666667,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012491162203517817,
+        "total": 8571.370666666668,
+        "transfer": 1572.864
+      },
+      "ii": 1,
+      "mhz": 117.73940734863281,
+      "pareto": true,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 8905.905198716597,
+        "cpu": 107.066381303808,
+        "device": 8905.905198716597,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012011164457888017,
+        "total": 8913.905198716597,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 3,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 9272.898561285047,
+        "cpu": 107.066381303808,
+        "device": 9272.898561285047,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.009864448452715344,
+        "total": 10853.762561285046,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.5,
+        "cpu": 107.066381303808,
+        "device": 6990.5,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.01249117191893939,
+        "total": 8571.364,
+        "transfer": 1572.864
+      },
+      "ii": 2,
+      "mhz": 113.07952880859375,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 9272.898561285047,
+        "cpu": 107.066381303808,
+        "device": 9272.898561285047,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.011536208546706003,
+        "total": 9280.898561285047,
+        "transfer": 0.0
+      }
+    },
+    {
+      "banks": 1,
+      "core": 9,
+      "host": {
+        "break_even_gbs": null,
+        "compute": 9672.46641980834,
+        "cpu": 107.066381303808,
+        "device": 9672.46641980834,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.009514195114661133,
+        "total": 11253.330419808339,
+        "transfer": 1572.864
+      },
+      "ideal": {
+        "break_even_gbs": null,
+        "compute": 6990.46,
+        "cpu": 107.066381303808,
+        "device": 6990.46,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.012491230211786183,
+        "total": 8571.324,
+        "transfer": 1572.864
+      },
+      "ii": 8,
+      "mhz": 108.40761337280274,
+      "pareto": false,
+      "resident": {
+        "break_even_gbs": null,
+        "compute": 9672.46641980834,
+        "cpu": 107.066381303808,
+        "device": 9672.46641980834,
+        "memory": 786.432,
+        "n": 1048576,
+        "speedup": 0.011060043665326591,
+        "total": 9680.46641980834,
+        "transfer": 0.0
+      }
+    }
+  ],
+  "schema": 1
+}
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      D = JSON.parse($("data").textContent),
+      d = D.design,
+      C = D.feedback.results;
+    const core = (r) => C[r.core],
+      fmt = (v) => v.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+      time = (v) =>
+        v >= 1000 ? (v / 1000).toFixed(3) + " ms" : fmt(v) + " µs",
+      ratio = (v) => (v == null ? "N/A" : v.toFixed(3) + "×");
+    const maxLut = Math.max(1, ...C.map((c) => c.lut));
+    let mode = "host",
+      picked = null;
+    $("intro").textContent =
+      `${D.loop.key} · N = ${fmt(d.n)} · ${C.length} 組串流 RTL 通過算術與握手 SAT 檢查並完成佈線 · ${D.rows.length} 組排程`;
+    $("notes").textContent =
+      `主機鏈路 ${d.link_gbs} GB/s，板上頻寬 ${d.memory_gbs} GB/s，啟動 ${d.launch_us} µs。核心資源來自 Yosys ${D.feedback.yosys}。nextpnr ${D.feedback.nextpnr} 以串列測試外殼估計佈線後時脈，僅使用 seed 17。採用頻率取目標和佈線估計值的 90% 兩者中的較小值。時脈達標篩選比較原始佈線估計值與目標。Bank 與傳輸時間為模型假設，沒有實作記憶體控制器。時間模型假設下游持續就緒。所有 FPGA 時間均為估計，未上板量測。CPU 來源：${d.cpu_source}。`;
+    function reset() {
+      $("lut").max = maxLut;
+      $("lut").value = maxLut;
+      $("banks").value = 8;
+      $("strict").checked = false;
+      $("front").checked = false;
+      mode = "host";
+      picked = null;
+      render();
+    }
+    const tile = (k, v, s) =>
+      `<div class="tile"><small>${k}</small><div class="big">${v}</div><small>${s}</small></div>`;
+    const line = (k, v) =>
+      `<div class="line"><span>${k}</span><b>${v}</b></div>`;
+    function plot(rows) {
+      const x = (v) => 55 + (605 * v) / maxLut,
+        rate = (r) => d.n / r[mode].total,
+        peak = Math.max(...D.rows.map(rate)) * 1.08,
+        y = (v) => 251 - (225 * v) / peak;
+      let s =
+        '<svg class="plot" viewBox="0 0 698 292" font-family="Consolas,monospace" font-size="12" fill="#526879" aria-label="LUT4 與吞吐量散點圖">';
+      for (let i = 0; i <= 4; i++) {
+        let a = (peak * i) / 4,
+          b = Math.round((maxLut * i) / 4);
+        s += `<path d="M55 ${y(a)}H660 M${x(b)} 26V251" stroke="#e1e9ed"/><text x="47" text-anchor="end" y="${y(a) + 4}">${fmt(a)}</text><text x="${x(b)}" y="274" text-anchor="middle">${b}</text>`;
+      }
+      for (const r of [...rows].sort(
+        (a, b) => (a === picked) - (b === picked),
+      )) {
+        const c = core(r),
+          sel = r === picked;
+        s += `<g class="graph-point" data-id="${r.id}" transform="translate(${x(c.lut)} ${y(rate(r))})"><title>${c.name} · ${r.banks} banks · ${fmt(rate(r))} M/s</title><circle r="${sel ? 9 : 6}" stroke="${sel ? "#e78328" : "white"}" stroke-width="${sel ? 3 : 1.5}" fill="${r.pareto ? "#008471" : "#aabdc8"}"/></g>`;
+      }
+      $("graph").innerHTML = s + "</svg>";
+    }
+    D.rows.forEach((r, i) => (r.id = i));
+    function render() {
+      $("budget").textContent = $("lut").value;
+      for (const id of ["host", "resident"])
+        $(id).setAttribute("aria-pressed", mode === id);
+      const rows = D.rows.filter(
+        (r) =>
+          core(r).lut <= +$("lut").value &&
+          r.banks <= +$("banks").value &&
+          (!$("strict").checked || core(r).fmax >= d.mhz),
+      );
+      for (const r of rows) {
+        const a = core(r);
+        r.pareto = !rows.some((t) => {
+          const b = core(t);
+          return (
+            b.ff <= a.ff &&
+            b.lut <= a.lut &&
+            t.banks <= r.banks &&
+            t[mode].total <= r[mode].total &&
+            (b.ff < a.ff ||
+              b.lut < a.lut ||
+              t.banks < r.banks ||
+              t[mode].total < r[mode].total)
+          );
+        });
+      }
+      const shown = rows
+        .filter((r) => !$("front").checked || r.pareto)
+        .sort(
+          (a, b) => a[mode].total - b[mode].total || core(a).lut - core(b).lut,
+        );
+      $("empty").hidden = !!shown.length;
+      $("results").hidden = !shown.length;
+      if (!shown.length) return;
+      if (!shown.includes(picked)) picked = shown[0];
+      const r = picked,
+        c = core(r),
+        p = r[mode],
+        fast = shown[0],
+        pass = c.fmax >= d.mhz;
+      $("cards").innerHTML =
+        tile(
+          "最快排程",
+          core(fast).name,
+          fast.banks + " banks · " + time(fast[mode].total),
+        ) +
+        tile(
+          "選取排程的估計時間",
+          time(p.total),
+          p.cpu == null ? "CPU 未校正" : "CPU " + time(p.cpu),
+        ) +
+        tile(
+          "相對 CPU 的加速比",
+          ratio(p.speedup),
+          p.speedup == null
+            ? "缺少基準"
+            : p.speedup > 1
+              ? "值得上板評估"
+              : "低於或等於 CPU 基準",
+        ) +
+        tile(
+          "達標核心數",
+          C.filter((c) => c.fmax >= d.mhz).length + " / " + C.length,
+          "全部核心 · 目標 " + fmt(d.mhz) + " MHz",
+        );
+      plot(shown);
+      $("detail").innerHTML =
+        `<div class="spread"><h2 class="mono">${c.name}</h2><span class="tag ${pass ? "pass" : "warn"}">${pass ? "時脈達標" : "低於目標"}</span></div>` +
+        line("握手協定 SAT 檢查", c.protocol_steps + " steps") +
+        line("通道 / Bank / II", c.lanes + " / " + r.banks + " / " + r.ii) +
+        line("佈線估計 → 採用 MHz", fmt(c.fmax) + " → " + fmt(r.mhz)) +
+        line("核心 LUT4 / FF / Carry", c.lut + " / " + c.ff + " / " + c.carry) +
+        line("含測試外殼的邏輯單元", c.logic_cells) +
+        line("主機傳輸", time(p.transfer)) +
+        line("板上執行", time(p.device)) +
+        line("啟動", time(d.launch_us)) +
+        `<div class="notice ${p.speedup > 1 ? "pass" : ""}">${p.cpu == null ? "尚無 CPU 基準。" : r.resident.speedup <= 1 ? "即使免除主機傳輸仍無法超越 CPU。優先檢查計算吞吐量與板上頻寬。" : p.speedup > 1 ? "模型預測有加速潛力。仍需驗證記憶體供給與實際板卡時脈。" : "建議讓多個階段共用板上資料，減少主機往返。"}</div>`;
+      $("counter").textContent =
+        `顯示 ${shown.length} / ${D.rows.length} 組 · 按時間排序`;
+      $("table").innerHTML = shown
+        .map((q) => {
+          const t = core(q);
+          return `<tr data-id="${q.id}" class="${r === q ? "selected" : ""}"><td><button>${t.name}</button></td><td>${q.banks}</td><td>${q.ii}</td><td>${t.depth}</td><td>${t.lut}</td><td>${t.ff}</td><td>${fmt(t.fmax)}</td><td>${fmt(q.mhz)}</td><td>${time(q[mode].total)}</td><td>${ratio(q[mode].speedup)}</td><td class="accent">${q.pareto ? "是" : "—"}</td></tr>`;
+        })
+        .join("");
+      $("code").textContent = c.source;
+      $("sha").textContent =
+        `a ← ${D.loop.rtl.inputs[0]} · b ← ${D.loop.rtl.inputs[1]} · y → ${D.loop.rtl.output} · SHA-256 ${c.sha256}`;
+    }
+    $("save").onclick = () => {
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([core(picked).source], { type: "text/plain" }),
+      );
+      a.download = core(picked).name + "_kernel.sv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    };
+    for (const id of ["host", "resident"])
+      $(id).onclick = () => {
+        mode = id;
+        picked = null;
+        render();
+      };
+    for (const id of ["lut", "banks", "strict", "front"])
+      $(id).oninput = () => {
+        picked = null;
+        render();
+      };
+    $("reset").onclick = reset;
+    document.addEventListener("click", (e) => {
+      const node = e.target.closest("[data-id]");
+      if (node) {
+        picked = D.rows[+node.dataset.id];
+        render();
+      }
+    });
+    reset();
+  </script>
+</html>

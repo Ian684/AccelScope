@@ -1,0 +1,79 @@
+[
+  {
+    "rtl": {
+      "inputs": ["a", "b"],
+      "output": "out",
+      "tree": { "op": "+", "a": { "port": 0 }, "b": { "port": 1 } }
+    },
+    "key": "add_u32:3",
+    "name": "add_u32",
+    "line": 3,
+    "column": 5,
+    "ordinal": 0,
+    "reads": { "a": 4, "b": 4 },
+    "writes": { "out": 4 },
+    "scalar_bytes": 0,
+    "ops": 1,
+    "issues": [],
+    "kind": "stream"
+  },
+  {
+    "rtl": null,
+    "key": "mix_u32:8",
+    "name": "mix_u32",
+    "line": 8,
+    "column": 5,
+    "ordinal": 1,
+    "reads": { "a": 4, "b": 4 },
+    "writes": { "out": 4 },
+    "scalar_bytes": 0,
+    "ops": 9,
+    "issues": [],
+    "kind": "stream"
+  },
+  {
+    "rtl": null,
+    "key": "dot_u16:18",
+    "name": "dot_u16",
+    "line": 18,
+    "column": 5,
+    "ordinal": 2,
+    "reads": { "a": 2, "b": 2 },
+    "writes": {},
+    "scalar_bytes": 4,
+    "ops": 2,
+    "issues": [],
+    "kind": "reduction"
+  },
+  {
+    "rtl": null,
+    "key": "prefix_u32:24",
+    "name": "prefix_u32",
+    "line": 24,
+    "column": 5,
+    "ordinal": 3,
+    "reads": { "a": 4 },
+    "writes": { "a": 4 },
+    "scalar_bytes": 0,
+    "ops": 1,
+    "issues": [
+      "Expected a zero-based, unit-stride i < n loop",
+      "Indirect or shifted index; check dependencies"
+    ],
+    "kind": "review"
+  },
+  {
+    "rtl": null,
+    "key": "gather_u32:29",
+    "name": "gather_u32",
+    "line": 29,
+    "column": 5,
+    "ordinal": 4,
+    "reads": { "a": 4 },
+    "writes": { "out": 4 },
+    "scalar_bytes": 0,
+    "ops": 0,
+    "issues": ["Indirect or shifted index; check dependencies"],
+    "kind": "review"
+  }
+]

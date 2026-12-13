@@ -1,0 +1,51 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 130.82 MHz (FAIL at 150.00 MHz)
+2 warnings, 0 errors
+x1_flat: SAT passed, 98 LUT4, 35 FF, 130.82 MHz routed
+Warning: No PCF file specified; IO pins will be placed automatically
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 138.43 MHz (FAIL at 150.00 MHz)
+2 warnings, 0 errors
+x1_staged: SAT passed, 151 LUT4, 169 FF, 138.43 MHz routed
+Warning: No PCF file specified; IO pins will be placed automatically
+1 warning, 0 errors
+x1_split16: SAT passed, 215 LUT4, 305 FF, 163.64 MHz routed
+Warning: No PCF file specified; IO pins will be placed automatically
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 125.64 MHz (FAIL at 150.00 MHz)
+2 warnings, 0 errors
+x2_flat: SAT passed, 191 LUT4, 68 FF, 125.64 MHz routed
+Warning: No PCF file specified; IO pins will be placed automatically
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 138.43 MHz (FAIL at 150.00 MHz)
+2 warnings, 0 errors
+x2_staged: SAT passed, 297 LUT4, 332 FF, 138.43 MHz routed
+Warning: No PCF file specified; IO pins will be placed automatically
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 145.92 MHz (FAIL at 150.00 MHz)
+2 warnings, 0 errors
+x2_split16: SAT passed, 425 LUT4, 600 FF, 145.92 MHz routed
+Warning: No PCF file specified; IO pins will be placed automatically
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 130.82 MHz (FAIL at 150.00 MHz)
+2 warnings, 0 errors
+x4_flat: SAT passed, 377 LUT4, 134 FF, 130.82 MHz routed
+Warning: No PCF file specified; IO pins will be placed automatically
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 132.64 MHz (FAIL at 150.00 MHz)
+2 warnings, 0 errors
+x4_staged: SAT passed, 589 LUT4, 658 FF, 132.64 MHz routed
+Warning: No PCF file specified; IO pins will be placed automatically
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 145.92 MHz (FAIL at 150.00 MHz)
+2 warnings, 0 errors
+x4_split16: SAT passed, 845 LUT4, 1190 FF, 145.92 MHz routed
+Warning: No PCF file specified; IO pins will be placed automatically
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 120.45 MHz (FAIL at 150.00 MHz)
+2 warnings, 0 errors
+x8_flat: SAT passed, 749 LUT4, 266 FF, 120.45 MHz routed
+Warning: No PCF file specified; IO pins will be placed automatically
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 132.64 MHz (FAIL at 150.00 MHz)
+2 warnings, 0 errors
+x8_staged: SAT passed, 1173 LUT4, 1310 FF, 132.64 MHz routed
+Warning: No PCF file specified; IO pins will be placed automatically
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 147.12 MHz (FAIL at 150.00 MHz)
+2 warnings, 0 errors
+x8_split16: SAT passed, 1685 LUT4, 2370 FF, 147.12 MHz routed
+30 schedules, 17 Pareto points. Fastest host estimate: x8_split16 / 8 banks per buffer / 2570.78 us
+1/12 cores meet the 150.00 MHz target in the routed test harness.
+Modeled host speedup: 0.0416x. No physical board measurement.
+Report: reference/index.html

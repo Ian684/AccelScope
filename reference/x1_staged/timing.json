@@ -1,0 +1,1742 @@
+{
+  "critical_paths": [
+    {
+      "from": "posedge clk$SB_IO_IN_$glb_clk",
+      "path": [
+        {
+          "delay": 0.5400000214576721,
+          "from": {
+            "cell": "dut.element[0].r4_SB_DFFE_Q_31_DFFLC",
+            "loc": [
+              1,
+              10
+            ],
+            "port": "O"
+          },
+          "to": {
+            "cell": "dut.element[0].r4_SB_DFFE_Q_31_DFFLC",
+            "loc": [
+              1,
+              10
+            ],
+            "port": "O"
+          },
+          "type": "clk-to-q"
+        },
+        {
+          "delay": 0.5879999995231628,
+          "from": {
+            "cell": "dut.element[0].r4_SB_DFFE_Q_31_DFFLC",
+            "loc": [
+              1,
+              10
+            ],
+            "port": "O"
+          },
+          "net": "dut.element[0].r4[0]",
+          "sources": [
+            "kernel.sv:32.16-32.18"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_31_D_SB_LUT4_O_I2_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              11
+            ],
+            "port": "I3"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.3149999976158142,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_31_D_SB_LUT4_O_I2_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              11
+            ],
+            "port": "I3"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_31_D_SB_LUT4_O_I2_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              11
+            ],
+            "port": "O"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0.5879999995231628,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_31_D_SB_LUT4_O_I2_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              11
+            ],
+            "port": "O"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_31_D_SB_LUT4_O_I2[2]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_31_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "I2"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.23100000619888306,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_31_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "I2"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_31_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_31_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_30_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_30_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_30_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_30_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_30_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_29_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_29_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_29_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_29_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_29_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_28_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_28_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_28_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_28_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_28_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_27_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_27_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_27_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_27_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_27_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_26_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_26_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_26_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_26_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_26_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_25_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_25_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_25_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_25_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_25_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_24_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_24_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_24_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_24_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0.19599999487400055,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_24_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              11
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_23_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_23_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_23_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_23_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_23_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_22_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_22_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_22_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_22_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_22_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_21_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_21_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_21_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_21_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_21_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_20_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_20_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_20_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_20_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_20_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_19_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_19_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_19_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_19_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_19_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_18_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_18_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_18_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_18_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_18_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_17_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_17_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_17_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_17_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_17_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_16_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_16_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_16_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_16_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0.19599999487400055,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_16_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              12
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_15_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_15_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_15_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_15_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_15_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_14_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_14_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_14_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_14_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_14_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_13_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_13_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_13_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_13_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_13_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_12_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_12_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_12_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_12_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_12_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_11_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_11_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_11_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_11_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_11_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_10_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_10_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_10_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_10_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_10_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_9_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_9_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_9_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_9_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_9_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_8_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_8_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_8_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_8_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0.19599999487400055,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_8_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              13
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_7_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_7_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_7_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_7_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_7_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_6_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_6_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_6_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_6_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_6_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_5_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_5_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_5_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_5_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_5_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_4_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_4_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_4_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_4_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_4_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_3_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_3_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_3_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_3_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_3_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_2_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_2_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_2_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_2_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_2_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_1_D_SB_LUT4_O_I2[3]",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_1_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_1_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_1_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0.2590000033378601,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_1_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[0].r5_SB_DFFE_Q_D_SB_LUT4_O_I3",
+          "sources": [
+            "kernel.sv:35.46-35.53",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "I3"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.33500000834465027,
+          "from": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "I3"
+          },
+          "to": {
+            "cell": "dut.element[0].r5_SB_DFFE_Q_D_SB_LUT4_O_LC",
+            "loc": [
+              2,
+              14
+            ],
+            "port": "I3"
+          },
+          "type": "setup"
+        }
+      ],
+      "to": "posedge clk$SB_IO_IN_$glb_clk"
+    },
+    {
+      "from": "<async>",
+      "path": [
+        {
+          "delay": 0,
+          "from": {
+            "cell": "reset$sb_io",
+            "loc": [
+              33,
+              26
+            ],
+            "port": "D_IN_0"
+          },
+          "to": {
+            "cell": "reset$sb_io",
+            "loc": [
+              33,
+              26
+            ],
+            "port": "D_IN_0"
+          },
+          "type": "source"
+        },
+        {
+          "delay": 2.2079999446868896,
+          "from": {
+            "cell": "reset$sb_io",
+            "loc": [
+              33,
+              26
+            ],
+            "port": "D_IN_0"
+          },
+          "net": "reset$SB_IO_IN",
+          "sources": [
+            "timing.sv:1.51-1.56"
+          ],
+          "to": {
+            "cell": "clear_SB_DFF_Q_DFFLC",
+            "loc": [
+              2,
+              26
+            ],
+            "port": "I0"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.46799999475479126,
+          "from": {
+            "cell": "clear_SB_DFF_Q_DFFLC",
+            "loc": [
+              2,
+              26
+            ],
+            "port": "I0"
+          },
+          "to": {
+            "cell": "clear_SB_DFF_Q_DFFLC",
+            "loc": [
+              2,
+              26
+            ],
+            "port": "I0"
+          },
+          "type": "setup"
+        }
+      ],
+      "to": "posedge clk$SB_IO_IN_$glb_clk"
+    },
+    {
+      "from": "posedge clk$SB_IO_IN_$glb_clk",
+      "path": [
+        {
+          "delay": 0.5400000214576721,
+          "from": {
+            "cell": "dut.valid_pipe_SB_DFFESR_Q_DFFLC",
+            "loc": [
+              1,
+              26
+            ],
+            "port": "O"
+          },
+          "to": {
+            "cell": "dut.valid_pipe_SB_DFFESR_Q_DFFLC",
+            "loc": [
+              1,
+              26
+            ],
+            "port": "O"
+          },
+          "type": "clk-to-q"
+        },
+        {
+          "delay": 0.5879999995231628,
+          "from": {
+            "cell": "dut.valid_pipe_SB_DFFESR_Q_DFFLC",
+            "loc": [
+              1,
+              26
+            ],
+            "port": "O"
+          },
+          "net": "dut.valid_pipe[2]",
+          "sources": [
+            "kernel.sv:7.13-7.23"
+          ],
+          "to": {
+            "cell": "ack_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              27
+            ],
+            "port": "I0"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.4480000138282776,
+          "from": {
+            "cell": "ack_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              27
+            ],
+            "port": "I0"
+          },
+          "to": {
+            "cell": "ack_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              27
+            ],
+            "port": "O"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0.5879999995231628,
+          "from": {
+            "cell": "ack_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              27
+            ],
+            "port": "O"
+          },
+          "net": "ack$SB_IO_OUT",
+          "sources": [
+            "timing.sv:1.93-1.96"
+          ],
+          "to": {
+            "cell": "ack$sb_io",
+            "loc": [
+              0,
+              27
+            ],
+            "port": "D_OUT_0"
+          },
+          "type": "routing"
+        }
+      ],
+      "to": "<async>"
+    }
+  ],
+  "fmax": {
+    "clk$SB_IO_IN_$glb_clk": {
+      "achieved": 138.42745971679688,
+      "constraint": 150
+    }
+  },
+  "utilization": {
+    "ICESTORM_LC": {
+      "available": 7680,
+      "used": 309
+    },
+    "ICESTORM_PLL": {
+      "available": 2,
+      "used": 0
+    },
+    "ICESTORM_RAM": {
+      "available": 32,
+      "used": 0
+    },
+    "SB_GB": {
+      "available": 8,
+      "used": 2
+    },
+    "SB_IO": {
+      "available": 206,
+      "used": 10
+    },
+    "SB_WARMBOOT": {
+      "available": 1,
+      "used": 0
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "n": 1048576,
+  "mhz": 250,
+  "link_gbs": 8,
+  "memory_gbs": 64,
+  "launch_us": 8,
+  "cpu_source": "Uncalibrated",
+  "kernels": {
+    "add_u32:3": {
+      "lanes": 16,
+      "ii": 1,
+      "depth": 1
+    },
+    "mix_u32:8": {
+      "lanes": 16,
+      "ii": 1,
+      "depth": 12
+    },
+    "dot_u16:18": {
+      "lanes": 32,
+      "ii": 1,
+      "depth": 14
+    }
+  }
+}

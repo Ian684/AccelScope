@@ -1,0 +1,9 @@
+/target/
+**/__pycache__/
+*.pyc
+/.venv/
+/report.*
+/build/
+node_modules/
+/demo-report/
+/local.json

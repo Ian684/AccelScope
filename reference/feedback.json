@@ -1,0 +1,246 @@
+{
+  "yosys": "0.71.188-dev.1267",
+  "nextpnr": "0.12.0-dev.870",
+  "results": [
+    {
+      "name": "x1_flat",
+      "lanes": 1,
+      "depth": 1,
+      "verified": true,
+      "protocol_steps": 5,
+      "fmax": 130.82156372070312,
+      "lut": 98,
+      "ff": 35,
+      "carry": 62,
+      "cells": {
+        "SB_CARRY": 62,
+        "SB_DFFE": 33,
+        "SB_DFFESR": 2,
+        "SB_LUT4": 98
+      },
+      "logic_cells": 205,
+      "sha256": "6676794541f1a947ded13aaedc55e26c15da35ed174c769c68e687d50b577460",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=1.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [31:0] a,b, input wire [0:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [31:0] y, output wire [0:0] out_keep);\n  reg [0:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[0] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[0];\n  assign out_last = out_valid && last_pipe[0];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<1;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 <= (((x0 + x1) ^ 32'd2654435769) - (x0 ^ x1));\n    assign y[32*i+:32]=r0;\n  end endgenerate\n  reg [0:0] v;\n  always @(posedge clk) if (advance) v <= (v << 1) | keep;\n  assign out_keep=v[0-:1];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [31:0] a,b, input wire [0:0] keep,\n              output wire [31:0] y, output wire [0:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    },
+    {
+      "name": "x1_staged",
+      "lanes": 1,
+      "depth": 3,
+      "verified": true,
+      "protocol_steps": 7,
+      "fmax": 138.42745971679688,
+      "lut": 151,
+      "ff": 169,
+      "carry": 62,
+      "cells": {
+        "SB_CARRY": 62,
+        "SB_DFFE": 163,
+        "SB_DFFESR": 6,
+        "SB_LUT4": 151
+      },
+      "logic_cells": 309,
+      "sha256": "efb9e6693d0cb6bfe14b49516f1346e3e3f59615d68656bbe0a7efdbefdb4464",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=3.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [31:0] a,b, input wire [0:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [31:0] y, output wire [0:0] out_keep);\n  reg [2:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[2] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[2];\n  assign out_last = out_valid && last_pipe[2];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<1;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 <= x0 + x1;\n    reg [31:0] r1;\n    always @(posedge clk) if (advance) r1 <= 32'd2654435769;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 <= r0 ^ r1;\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 <= x0 ^ x1;\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 <= r3;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 <= r2 - r4;\n    assign y[32*i+:32]=r5;\n  end endgenerate\n  reg [2:0] v;\n  always @(posedge clk) if (advance) v <= (v << 1) | keep;\n  assign out_keep=v[2-:1];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [31:0] a,b, input wire [0:0] keep,\n              output wire [31:0] y, output wire [0:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    },
+    {
+      "name": "x1_split16",
+      "lanes": 1,
+      "depth": 5,
+      "verified": true,
+      "protocol_steps": 9,
+      "fmax": 163.63934326171875,
+      "lut": 215,
+      "ff": 305,
+      "carry": 90,
+      "cells": {
+        "SB_CARRY": 90,
+        "SB_DFFE": 295,
+        "SB_DFFESR": 10,
+        "SB_LUT4": 215
+      },
+      "logic_cells": 481,
+      "sha256": "bd6a2ba73b3122d2b2147e8324f34e94c6760b7c0576fa65bd7c4771168ef351",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=5.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [31:0] a,b, input wire [0:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [31:0] y, output wire [0:0] out_keep);\n  reg [4:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[4] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[4];\n  assign out_last = out_valid && last_pipe[4];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<1;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    wire [31:0] w0 = x0;\n    wire [31:0] w1 = x1;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 <= {1'b0,w0[15:0]} + {1'b0,w1[15:0]};\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 <= w0[31:16] + w1[31:16];\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 <= w0[31:16] + w1[31:16] + 16'd1;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 <= {(r2[16] ? r4[15:0] : r3[15:0]), r2[15:0]};\n    reg [31:0] r6;\n    always @(posedge clk) if (advance) r6 <= 32'd2654435769;\n    reg [31:0] r7;\n    always @(posedge clk) if (advance) r7 <= r6;\n    reg [31:0] r8;\n    always @(posedge clk) if (advance) r8 <= r5 ^ r7;\n    wire [31:0] w9 = r8;\n    reg [31:0] r10;\n    always @(posedge clk) if (advance) r10 <= x0 ^ x1;\n    reg [31:0] r11;\n    always @(posedge clk) if (advance) r11 <= r10;\n    reg [31:0] r12;\n    always @(posedge clk) if (advance) r12 <= r11;\n    wire [31:0] w13 = r12;\n    reg [31:0] r14;\n    always @(posedge clk) if (advance) r14 <= {1'b0,w9[15:0]} - {1'b0,w13[15:0]};\n    reg [31:0] r15;\n    always @(posedge clk) if (advance) r15 <= w9[31:16] - w13[31:16];\n    reg [31:0] r16;\n    always @(posedge clk) if (advance) r16 <= w9[31:16] - w13[31:16] - 16'd1;\n    reg [31:0] r17;\n    always @(posedge clk) if (advance) r17 <= {(r14[16] ? r16[15:0] : r15[15:0]), r14[15:0]};\n    assign y[32*i+:32]=r17;\n  end endgenerate\n  reg [4:0] v;\n  always @(posedge clk) if (advance) v <= (v << 1) | keep;\n  assign out_keep=v[4-:1];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [31:0] a,b, input wire [0:0] keep,\n              output wire [31:0] y, output wire [0:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    },
+    {
+      "name": "x2_flat",
+      "lanes": 2,
+      "depth": 1,
+      "verified": true,
+      "protocol_steps": 5,
+      "fmax": 125.6439208984375,
+      "lut": 191,
+      "ff": 68,
+      "carry": 124,
+      "cells": {
+        "SB_CARRY": 124,
+        "SB_DFFE": 66,
+        "SB_DFFESR": 2,
+        "SB_LUT4": 191
+      },
+      "logic_cells": 399,
+      "sha256": "3c4ae940b744a8203626c513b8d0ead6ffd8b897a898db3599acd957de7c7d9f",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=1.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [63:0] a,b, input wire [1:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [63:0] y, output wire [1:0] out_keep);\n  reg [0:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[0] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[0];\n  assign out_last = out_valid && last_pipe[0];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<2;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 <= (((x0 + x1) ^ 32'd2654435769) - (x0 ^ x1));\n    assign y[32*i+:32]=r0;\n  end endgenerate\n  reg [1:0] v;\n  always @(posedge clk) if (advance) v <= (v << 2) | keep;\n  assign out_keep=v[1-:2];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [63:0] a,b, input wire [1:0] keep,\n              output wire [63:0] y, output wire [1:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    },
+    {
+      "name": "x2_staged",
+      "lanes": 2,
+      "depth": 3,
+      "verified": true,
+      "protocol_steps": 7,
+      "fmax": 138.42745971679688,
+      "lut": 297,
+      "ff": 332,
+      "carry": 124,
+      "cells": {
+        "SB_CARRY": 124,
+        "SB_DFFE": 326,
+        "SB_DFFESR": 6,
+        "SB_LUT4": 297
+      },
+      "logic_cells": 603,
+      "sha256": "285c211d8a96c08fac36a0e9326cd11b2c52b17d6678d8673e95a63aa4baff6e",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=3.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [63:0] a,b, input wire [1:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [63:0] y, output wire [1:0] out_keep);\n  reg [2:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[2] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[2];\n  assign out_last = out_valid && last_pipe[2];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<2;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 <= x0 + x1;\n    reg [31:0] r1;\n    always @(posedge clk) if (advance) r1 <= 32'd2654435769;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 <= r0 ^ r1;\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 <= x0 ^ x1;\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 <= r3;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 <= r2 - r4;\n    assign y[32*i+:32]=r5;\n  end endgenerate\n  reg [5:0] v;\n  always @(posedge clk) if (advance) v <= (v << 2) | keep;\n  assign out_keep=v[5-:2];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [63:0] a,b, input wire [1:0] keep,\n              output wire [63:0] y, output wire [1:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    },
+    {
+      "name": "x2_split16",
+      "lanes": 2,
+      "depth": 5,
+      "verified": true,
+      "protocol_steps": 9,
+      "fmax": 145.92149353027344,
+      "lut": 425,
+      "ff": 600,
+      "carry": 180,
+      "cells": {
+        "SB_CARRY": 180,
+        "SB_DFFE": 590,
+        "SB_DFFESR": 10,
+        "SB_LUT4": 425
+      },
+      "logic_cells": 943,
+      "sha256": "29a3aa7fa27e41e9dc498f6378553f227997a9fddc69d4ca3ca18e35cbd64153",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=5.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [63:0] a,b, input wire [1:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [63:0] y, output wire [1:0] out_keep);\n  reg [4:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[4] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[4];\n  assign out_last = out_valid && last_pipe[4];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<2;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    wire [31:0] w0 = x0;\n    wire [31:0] w1 = x1;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 <= {1'b0,w0[15:0]} + {1'b0,w1[15:0]};\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 <= w0[31:16] + w1[31:16];\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 <= w0[31:16] + w1[31:16] + 16'd1;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 <= {(r2[16] ? r4[15:0] : r3[15:0]), r2[15:0]};\n    reg [31:0] r6;\n    always @(posedge clk) if (advance) r6 <= 32'd2654435769;\n    reg [31:0] r7;\n    always @(posedge clk) if (advance) r7 <= r6;\n    reg [31:0] r8;\n    always @(posedge clk) if (advance) r8 <= r5 ^ r7;\n    wire [31:0] w9 = r8;\n    reg [31:0] r10;\n    always @(posedge clk) if (advance) r10 <= x0 ^ x1;\n    reg [31:0] r11;\n    always @(posedge clk) if (advance) r11 <= r10;\n    reg [31:0] r12;\n    always @(posedge clk) if (advance) r12 <= r11;\n    wire [31:0] w13 = r12;\n    reg [31:0] r14;\n    always @(posedge clk) if (advance) r14 <= {1'b0,w9[15:0]} - {1'b0,w13[15:0]};\n    reg [31:0] r15;\n    always @(posedge clk) if (advance) r15 <= w9[31:16] - w13[31:16];\n    reg [31:0] r16;\n    always @(posedge clk) if (advance) r16 <= w9[31:16] - w13[31:16] - 16'd1;\n    reg [31:0] r17;\n    always @(posedge clk) if (advance) r17 <= {(r14[16] ? r16[15:0] : r15[15:0]), r14[15:0]};\n    assign y[32*i+:32]=r17;\n  end endgenerate\n  reg [9:0] v;\n  always @(posedge clk) if (advance) v <= (v << 2) | keep;\n  assign out_keep=v[9-:2];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [63:0] a,b, input wire [1:0] keep,\n              output wire [63:0] y, output wire [1:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    },
+    {
+      "name": "x4_flat",
+      "lanes": 4,
+      "depth": 1,
+      "verified": true,
+      "protocol_steps": 5,
+      "fmax": 130.82156372070312,
+      "lut": 377,
+      "ff": 134,
+      "carry": 248,
+      "cells": {
+        "SB_CARRY": 248,
+        "SB_DFFE": 132,
+        "SB_DFFESR": 2,
+        "SB_LUT4": 377
+      },
+      "logic_cells": 787,
+      "sha256": "3bce054d8832f8e43f985c8fc0b24b058a16a149ff3cf0040ee45b06a6988c9a",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=1.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [127:0] a,b, input wire [3:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [127:0] y, output wire [3:0] out_keep);\n  reg [0:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[0] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[0];\n  assign out_last = out_valid && last_pipe[0];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<4;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 <= (((x0 + x1) ^ 32'd2654435769) - (x0 ^ x1));\n    assign y[32*i+:32]=r0;\n  end endgenerate\n  reg [3:0] v;\n  always @(posedge clk) if (advance) v <= (v << 4) | keep;\n  assign out_keep=v[3-:4];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [127:0] a,b, input wire [3:0] keep,\n              output wire [127:0] y, output wire [3:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    },
+    {
+      "name": "x4_staged",
+      "lanes": 4,
+      "depth": 3,
+      "verified": true,
+      "protocol_steps": 7,
+      "fmax": 132.64358520507812,
+      "lut": 589,
+      "ff": 658,
+      "carry": 248,
+      "cells": {
+        "SB_CARRY": 248,
+        "SB_DFFE": 652,
+        "SB_DFFESR": 6,
+        "SB_LUT4": 589
+      },
+      "logic_cells": 1191,
+      "sha256": "e392d52ebe70542f2db836fc0540c299817c7cdf5db9cf4f8b5907709a21f786",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=3.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [127:0] a,b, input wire [3:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [127:0] y, output wire [3:0] out_keep);\n  reg [2:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[2] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[2];\n  assign out_last = out_valid && last_pipe[2];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<4;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 <= x0 + x1;\n    reg [31:0] r1;\n    always @(posedge clk) if (advance) r1 <= 32'd2654435769;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 <= r0 ^ r1;\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 <= x0 ^ x1;\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 <= r3;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 <= r2 - r4;\n    assign y[32*i+:32]=r5;\n  end endgenerate\n  reg [11:0] v;\n  always @(posedge clk) if (advance) v <= (v << 4) | keep;\n  assign out_keep=v[11-:4];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [127:0] a,b, input wire [3:0] keep,\n              output wire [127:0] y, output wire [3:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    },
+    {
+      "name": "x4_split16",
+      "lanes": 4,
+      "depth": 5,
+      "verified": true,
+      "protocol_steps": 9,
+      "fmax": 145.92149353027344,
+      "lut": 845,
+      "ff": 1190,
+      "carry": 360,
+      "cells": {
+        "SB_CARRY": 360,
+        "SB_DFFE": 1180,
+        "SB_DFFESR": 10,
+        "SB_LUT4": 845
+      },
+      "logic_cells": 1867,
+      "sha256": "3248fa3209dc87de546f5da1aed587588c916f311c574724aa846794416e6734",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=5.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [127:0] a,b, input wire [3:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [127:0] y, output wire [3:0] out_keep);\n  reg [4:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[4] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[4];\n  assign out_last = out_valid && last_pipe[4];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<4;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    wire [31:0] w0 = x0;\n    wire [31:0] w1 = x1;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 <= {1'b0,w0[15:0]} + {1'b0,w1[15:0]};\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 <= w0[31:16] + w1[31:16];\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 <= w0[31:16] + w1[31:16] + 16'd1;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 <= {(r2[16] ? r4[15:0] : r3[15:0]), r2[15:0]};\n    reg [31:0] r6;\n    always @(posedge clk) if (advance) r6 <= 32'd2654435769;\n    reg [31:0] r7;\n    always @(posedge clk) if (advance) r7 <= r6;\n    reg [31:0] r8;\n    always @(posedge clk) if (advance) r8 <= r5 ^ r7;\n    wire [31:0] w9 = r8;\n    reg [31:0] r10;\n    always @(posedge clk) if (advance) r10 <= x0 ^ x1;\n    reg [31:0] r11;\n    always @(posedge clk) if (advance) r11 <= r10;\n    reg [31:0] r12;\n    always @(posedge clk) if (advance) r12 <= r11;\n    wire [31:0] w13 = r12;\n    reg [31:0] r14;\n    always @(posedge clk) if (advance) r14 <= {1'b0,w9[15:0]} - {1'b0,w13[15:0]};\n    reg [31:0] r15;\n    always @(posedge clk) if (advance) r15 <= w9[31:16] - w13[31:16];\n    reg [31:0] r16;\n    always @(posedge clk) if (advance) r16 <= w9[31:16] - w13[31:16] - 16'd1;\n    reg [31:0] r17;\n    always @(posedge clk) if (advance) r17 <= {(r14[16] ? r16[15:0] : r15[15:0]), r14[15:0]};\n    assign y[32*i+:32]=r17;\n  end endgenerate\n  reg [19:0] v;\n  always @(posedge clk) if (advance) v <= (v << 4) | keep;\n  assign out_keep=v[19-:4];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [127:0] a,b, input wire [3:0] keep,\n              output wire [127:0] y, output wire [3:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    },
+    {
+      "name": "x8_flat",
+      "lanes": 8,
+      "depth": 1,
+      "verified": true,
+      "protocol_steps": 5,
+      "fmax": 120.4529037475586,
+      "lut": 749,
+      "ff": 266,
+      "carry": 496,
+      "cells": {
+        "SB_CARRY": 496,
+        "SB_DFFE": 264,
+        "SB_DFFESR": 2,
+        "SB_LUT4": 749
+      },
+      "logic_cells": 1563,
+      "sha256": "0939573cdd9bde00ad395ee033daf501fe211a81ab4bcea4b01d8c8d3ae1e861",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=1.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [255:0] a,b, input wire [7:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [255:0] y, output wire [7:0] out_keep);\n  reg [0:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[0] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[0];\n  assign out_last = out_valid && last_pipe[0];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<8;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 <= (((x0 + x1) ^ 32'd2654435769) - (x0 ^ x1));\n    assign y[32*i+:32]=r0;\n  end endgenerate\n  reg [7:0] v;\n  always @(posedge clk) if (advance) v <= (v << 8) | keep;\n  assign out_keep=v[7-:8];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [255:0] a,b, input wire [7:0] keep,\n              output wire [255:0] y, output wire [7:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    },
+    {
+      "name": "x8_staged",
+      "lanes": 8,
+      "depth": 3,
+      "verified": true,
+      "protocol_steps": 7,
+      "fmax": 132.64358520507812,
+      "lut": 1173,
+      "ff": 1310,
+      "carry": 496,
+      "cells": {
+        "SB_CARRY": 496,
+        "SB_DFFE": 1304,
+        "SB_DFFESR": 6,
+        "SB_LUT4": 1173
+      },
+      "logic_cells": 2367,
+      "sha256": "db87113f46378a0a72b7a7d7b6ab9ec64d856e74e123c4f7ba8a2dffed6d8c83",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=3.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [255:0] a,b, input wire [7:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [255:0] y, output wire [7:0] out_keep);\n  reg [2:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[2] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[2];\n  assign out_last = out_valid && last_pipe[2];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<8;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    reg [31:0] r0;\n    always @(posedge clk) if (advance) r0 <= x0 + x1;\n    reg [31:0] r1;\n    always @(posedge clk) if (advance) r1 <= 32'd2654435769;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 <= r0 ^ r1;\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 <= x0 ^ x1;\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 <= r3;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 <= r2 - r4;\n    assign y[32*i+:32]=r5;\n  end endgenerate\n  reg [23:0] v;\n  always @(posedge clk) if (advance) v <= (v << 8) | keep;\n  assign out_keep=v[23-:8];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [255:0] a,b, input wire [7:0] keep,\n              output wire [255:0] y, output wire [7:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    },
+    {
+      "name": "x8_split16",
+      "lanes": 8,
+      "depth": 5,
+      "verified": true,
+      "protocol_steps": 9,
+      "fmax": 147.1237335205078,
+      "lut": 1685,
+      "ff": 2370,
+      "carry": 720,
+      "cells": {
+        "SB_CARRY": 720,
+        "SB_DFFE": 2360,
+        "SB_DFFESR": 10,
+        "SB_LUT4": 1685
+      },
+      "logic_cells": 3715,
+      "sha256": "0ce91c8ddd6380bfd96562db4feb6069e3cc48b44792e0ca227f8a294c9b6552",
+      "source": "// Generated unsigned 32-bit SIMD datapath, II=1, latency=5.\n// One keep bit per lane. Reset synchronously for at least one edge.\n// Transfers occur on valid && ready. A blocked output freezes the pipeline.\nmodule kernel_stream(input wire clk, input wire [255:0] a,b, input wire [7:0] keep, input wire rst, in_valid, in_last, out_ready,\n                     output wire in_ready, out_valid, out_last,\n                     output wire [255:0] y, output wire [7:0] out_keep);\n  reg [4:0] valid_pipe, last_pipe;\n  wire advance = !valid_pipe[4] || out_ready;\n  assign in_ready = !rst && advance;\n  assign out_valid = !rst && valid_pipe[4];\n  assign out_last = out_valid && last_pipe[4];\n  always @(posedge clk) begin\n    if (rst) begin\n      valid_pipe <= 0;\n      last_pipe <= 0;\n    end else if (advance) begin\n      valid_pipe <= (valid_pipe << 1) | in_valid;\n      last_pipe <= (last_pipe << 1) | in_last;\n    end\n  end\n  genvar i;\n  generate for(i=0;i<8;i=i+1) begin: element\n    wire [31:0] x0=a[32*i+:32], x1=b[32*i+:32];\n    wire [31:0] w0 = x0;\n    wire [31:0] w1 = x1;\n    reg [31:0] r2;\n    always @(posedge clk) if (advance) r2 <= {1'b0,w0[15:0]} + {1'b0,w1[15:0]};\n    reg [31:0] r3;\n    always @(posedge clk) if (advance) r3 <= w0[31:16] + w1[31:16];\n    reg [31:0] r4;\n    always @(posedge clk) if (advance) r4 <= w0[31:16] + w1[31:16] + 16'd1;\n    reg [31:0] r5;\n    always @(posedge clk) if (advance) r5 <= {(r2[16] ? r4[15:0] : r3[15:0]), r2[15:0]};\n    reg [31:0] r6;\n    always @(posedge clk) if (advance) r6 <= 32'd2654435769;\n    reg [31:0] r7;\n    always @(posedge clk) if (advance) r7 <= r6;\n    reg [31:0] r8;\n    always @(posedge clk) if (advance) r8 <= r5 ^ r7;\n    wire [31:0] w9 = r8;\n    reg [31:0] r10;\n    always @(posedge clk) if (advance) r10 <= x0 ^ x1;\n    reg [31:0] r11;\n    always @(posedge clk) if (advance) r11 <= r10;\n    reg [31:0] r12;\n    always @(posedge clk) if (advance) r12 <= r11;\n    wire [31:0] w13 = r12;\n    reg [31:0] r14;\n    always @(posedge clk) if (advance) r14 <= {1'b0,w9[15:0]} - {1'b0,w13[15:0]};\n    reg [31:0] r15;\n    always @(posedge clk) if (advance) r15 <= w9[31:16] - w13[31:16];\n    reg [31:0] r16;\n    always @(posedge clk) if (advance) r16 <= w9[31:16] - w13[31:16] - 16'd1;\n    reg [31:0] r17;\n    always @(posedge clk) if (advance) r17 <= {(r14[16] ? r16[15:0] : r15[15:0]), r14[15:0]};\n    assign y[32*i+:32]=r17;\n  end endgenerate\n  reg [39:0] v;\n  always @(posedge clk) if (advance) v <= (v << 8) | keep;\n  assign out_keep=v[39-:8];\nendmodule\n\n// Always-running interface retained for the expression proof and legacy users.\nmodule kernel(input wire clk, input wire [255:0] a,b, input wire [7:0] keep,\n              output wire [255:0] y, output wire [7:0] out_keep);\n  kernel_stream dut(.clk(clk), .a(a), .b(b), .keep(keep), .rst(1'b0),\n    .in_valid(1'b1), .in_last(1'b0), .out_ready(1'b1), .y(y), .out_keep(out_keep));\nendmodule\n"
+    }
+  ]
+}

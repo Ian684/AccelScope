@@ -1,0 +1,37 @@
+{
+  "yosys": "0.71.188-dev.1267",
+  "nextpnr": "0.12.0-dev.870",
+  "args": [
+    "--hx8k",
+    "--package",
+    "ct256",
+    "--json",
+    "design.json",
+    "--report",
+    "timing.json",
+    "--seed",
+    "17",
+    "--freq",
+    "150",
+    "--timing-allow-fail",
+    "--pcf-allow-unconstrained",
+    "--quiet"
+  ],
+  "name": "x8_flat",
+  "lanes": 8,
+  "depth": 1,
+  "verified": true,
+  "protocol_steps": 5,
+  "fmax": 120.4529037475586,
+  "lut": 749,
+  "ff": 266,
+  "carry": 496,
+  "cells": {
+    "SB_CARRY": 496,
+    "SB_DFFE": 264,
+    "SB_DFFESR": 2,
+    "SB_LUT4": 749
+  },
+  "logic_cells": 1563,
+  "sha256": "0939573cdd9bde00ad395ee033daf501fe211a81ab4bcea4b01d8c8d3ae1e861"
+}

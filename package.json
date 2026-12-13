@@ -1,0 +1,12 @@
+{
+  "name": "accelscope-rtl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "rtl": "node tools/rtl.mjs"
+  },
+  "devDependencies": {
+    "@yowasp/nextpnr-ice40": "0.12.0-dev.870",
+    "@yowasp/yosys": "0.71.188-dev.1267"
+  }
+}

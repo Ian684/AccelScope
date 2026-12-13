@@ -1,0 +1,13 @@
+x1_flat matched all 64 C results
+x1_staged matched all 64 C results
+x1_split16 matched all 64 C results
+x2_flat matched all 64 C results
+x2_staged matched all 64 C results
+x2_split16 matched all 64 C results
+x4_flat matched all 64 C results
+x4_staged matched all 64 C results
+x4_split16 matched all 64 C results
+x8_flat matched all 64 C results
+x8_staged matched all 64 C results
+x8_split16 matched all 64 C results
+Arithmetic and ready/valid negative controls passed

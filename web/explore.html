@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
+  <title>AccelScope · 架構探索</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #142b3a;
+      background: #f1f5f7;
+      font:
+        14px/1.5 "Segoe UI",
+        "Microsoft JhengHei",
+        sans-serif;
+      --line: #dce5e9;
+      --teal: #007661;
+      --slate: #536b7b;
+    }
+    header {
+      background: #102738;
+      color: white;
+    }
+    main,
+    .head {
+      width: min(1220px, 94%);
+      margin: auto;
+    }
+    .head,
+    .flex,
+    .spread {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .head {
+      height: 64px;
+      font:
+        600 21px "Segoe UI",
+        sans-serif;
+    }
+    .head small {
+      color: #a9c5d6;
+      font: 12px Consolas;
+      letter-spacing: 1px;
+    }
+    .chip {
+      margin-left: auto;
+      color: #7bf2d4;
+      font: 13px Consolas;
+    }
+    main {
+      padding: 24px 0;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 25px;
+    }
+    h2 {
+      font-size: 17px;
+    }
+    h3 {
+      font-size: 14px;
+    }
+    small,
+    .note {
+      font-size: 12px;
+      color: var(--slate);
+    }
+    .spread {
+      justify-content: space-between;
+    }
+    code,
+    .mono,
+    .big {
+      font-family: Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+    .panel,
+    .controls,
+    .tile {
+      border-radius: 13px;
+      background: white;
+      border: 1px solid var(--line);
+      padding: 18px;
+      min-width: 0;
+    }
+    .controls {
+      margin: 18px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 13px 17px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    input {
+      accent-color: #007661;
+    }
+    select,
+    button {
+      font: inherit;
+      border: 1px solid #cedce2;
+      color: inherit;
+      padding: 7px 11px;
+      background: white;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      border-color: #007661;
+    }
+    button[aria-pressed="true"] {
+      background: #14354b;
+      color: white;
+      border-color: #14354b;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .big {
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: -0.8px;
+      margin: 5px 0;
+    }
+    .tile:first-child {
+      background: #113346;
+      color: white;
+    }
+    .tile:first-child .big {
+      color: #70ebce;
+    }
+    .tile:first-child small {
+      color: #bfdae3;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .dot {
+      height: 9px;
+      width: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      background: var(--teal);
+      margin-right: 5px;
+    }
+    .muted {
+      background: #aabdc8;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    svg.plot {
+      width: 100%;
+      min-width: 530px;
+      display: block;
+    }
+    .graph-point {
+      cursor: pointer;
+    }
+    .graph-point:hover circle,
+    .graph-point:focus circle {
+      stroke-width: 4;
+      stroke: #f68b37;
+    }
+    .line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--line);
+      padding: 7px 0;
+    }
+    .line b {
+      font-family: Consolas, monospace;
+    }
+    .foot {
+      margin: 14px 0 10px;
+      color: var(--slate);
+      font-size: 12px;
+    }
+    .notice {
+      padding: 11px 14px;
+      background: #fff4e7;
+      border-radius: 7px;
+      color: #82420f;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .pass {
+      background: #e4f6f0;
+      color: #026952;
+    }
+    .accent {
+      color: #007661;
+    }
+    .warn {
+      color: #a55018;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    td,
+    th {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: right;
+    }
+    th {
+      background: #f2f7fa;
+      color: var(--slate);
+      font-size: 12px;
+      position: sticky;
+      top: 0;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    td button {
+      font: 600 13px Consolas;
+      padding: 4px 8px;
+      border-color: transparent;
+      background: transparent;
+    }
+    tbody tr {
+      cursor: pointer;
+    }
+    tr:hover {
+      background: #f3fafa;
+    }
+    tr.selected {
+      background: #e2f6f0;
+      box-shadow: inset 3px 0 #008571;
+    }
+    pre {
+      overflow: auto;
+      padding: 15px;
+      border-radius: 9px;
+      background: #132e40;
+      color: #a7f5de;
+      font:
+        13px/1.65 Consolas,
+        monospace;
+    }
+    #reset {
+      margin-left: auto;
+    }
+    #rtl {
+      margin-top: 14px;
+    }
+    #rtl summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #rtl p {
+      margin: 10px 0;
+    }
+    #rowswrap {
+      max-height: 420px;
+      margin-top: 12px;
+    }
+    .modes {
+      display: flex;
+      gap: 4px;
+    }
+    .legend {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+    @media (max-width: 840px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+      .controls {
+        gap: 12px;
+      }
+      .head small {
+        display: none;
+      }
+      .big {
+        font-size: 20px;
+      }
+      .panel,
+      .tile {
+        padding: 13px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      .chip {
+        font-size: 11px;
+      }
+      #reset {
+        margin: 0;
+      }
+    }
+  </style>
+  <header>
+    <div class="head">
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="#6ff2cc"
+        stroke-width="2.5"
+      >
+        <path d="M2 24h6V8h6v16h6V8h6v16h5" /></svg
+      >AccelScope <small>DESIGN SPACE EXPLORER</small
+      ><span class="chip">iCE40 HX8K · CT256</span>
+    </div>
+  </header>
+  <main>
+    <div class="spread">
+      <div>
+        <h1>FPGA 架構探索</h1>
+        <p class="note" id="intro"></p>
+      </div>
+      <div class="modes">
+        <button id="host" aria-pressed="true">主機往返</button
+        ><button id="resident" aria-pressed="false">資料常駐</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label
+        >核心 LUT4 上限 <input id="lut" type="range" min="0" step="1" /><b
+          class="mono"
+          id="budget"
+        ></b
+      ></label>
+      <label
+        >每個緩衝區的 Bank 上限
+        <select id="banks">
+          <option>1</option>
+          <option>2</option>
+          <option>4</option>
+          <option selected>8</option>
+        </select></label
+      >
+      <label><input id="strict" type="checkbox" />僅顯示達標時脈</label>
+      <label><input id="front" type="checkbox" />僅 Pareto 前緣</label>
+      <button id="reset">重設</button>
+    </div>
+    <div id="empty" hidden class="panel">
+      沒有符合限制的架構。請放寬資源上限，或取消時脈達標篩選。
+    </div>
+    <div id="results">
+      <section class="cards" id="cards"></section>
+      <div class="layout">
+        <section class="panel">
+          <div class="spread">
+            <h2>面積與效能取捨</h2>
+            <div class="legend">
+              <span><i class="dot"></i>Pareto</span
+              ><span><i class="dot muted"></i>其他</span
+              ><span class="warn">◎ 選取</span>
+            </div>
+          </div>
+          <p class="note">
+            橫軸為核心 LUT4 數，縱軸為估計吞吐量（百萬元素 /
+            秒）。越靠左上越好。
+          </p>
+          <div class="scroll" id="graph"></div>
+          <p class="note">
+            點選圖中圓點或下方表格查看實作。前緣同時考慮時間、LUT4、FF 與 Bank
+            數。
+          </p>
+        </section>
+        <section class="panel" id="detail"></section>
+      </div>
+      <section class="panel">
+        <div class="spread">
+          <h2>排程比較</h2>
+          <span id="counter" class="note"></span>
+        </div>
+        <div class="scroll" id="rowswrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核心</th>
+                <th>Bank</th>
+                <th>II</th>
+                <th>深度</th>
+                <th>LUT4</th>
+                <th>FF</th>
+                <th>佈線 MHz</th>
+                <th>採用 MHz</th>
+                <th>估計時間</th>
+                <th>加速比</th>
+                <th>前緣</th>
+              </tr>
+            </thead>
+            <tbody id="table"></tbody>
+          </table>
+        </div>
+        <details id="rtl">
+          <summary>查看串流核心的 SystemVerilog</summary>
+          <p class="note mono" id="sha"></p>
+          <button id="save">下載 kernel.sv</button>
+          <pre id="code"></pre>
+        </details>
+      </section>
+    </div>
+    <div class="foot" id="notes"></div>
+  </main>
+  <script id="data" type="application/json">
+    __EXPLORE_JSON__
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      D = JSON.parse($("data").textContent),
+      d = D.design,
+      C = D.feedback.results;
+    const core = (r) => C[r.core],
+      fmt = (v) => v.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+      time = (v) =>
+        v >= 1000 ? (v / 1000).toFixed(3) + " ms" : fmt(v) + " µs",
+      ratio = (v) => (v == null ? "N/A" : v.toFixed(3) + "×");
+    const maxLut = Math.max(1, ...C.map((c) => c.lut));
+    let mode = "host",
+      picked = null;
+    $("intro").textContent =
+      `${D.loop.key} · N = ${fmt(d.n)} · ${C.length} 組串流 RTL 通過算術與握手 SAT 檢查並完成佈線 · ${D.rows.length} 組排程`;
+    $("notes").textContent =
+      `主機鏈路 ${d.link_gbs} GB/s，板上頻寬 ${d.memory_gbs} GB/s，啟動 ${d.launch_us} µs。核心資源來自 Yosys ${D.feedback.yosys}。nextpnr ${D.feedback.nextpnr} 以串列測試外殼估計佈線後時脈，僅使用 seed 17。採用頻率取目標和佈線估計值的 90% 兩者中的較小值。時脈達標篩選比較原始佈線估計值與目標。Bank 與傳輸時間為模型假設，沒有實作記憶體控制器。時間模型假設下游持續就緒。所有 FPGA 時間均為估計，未上板量測。CPU 來源：${d.cpu_source}。`;
+    function reset() {
+      $("lut").max = maxLut;
+      $("lut").value = maxLut;
+      $("banks").value = 8;
+      $("strict").checked = false;
+      $("front").checked = false;
+      mode = "host";
+      picked = null;
+      render();
+    }
+    const tile = (k, v, s) =>
+      `<div class="tile"><small>${k}</small><div class="big">${v}</div><small>${s}</small></div>`;
+    const line = (k, v) =>
+      `<div class="line"><span>${k}</span><b>${v}</b></div>`;
+    function plot(rows) {
+      const x = (v) => 55 + (605 * v) / maxLut,
+        rate = (r) => d.n / r[mode].total,
+        peak = Math.max(...D.rows.map(rate)) * 1.08,
+        y = (v) => 251 - (225 * v) / peak;
+      let s =
+        '<svg class="plot" viewBox="0 0 698 292" font-family="Consolas,monospace" font-size="12" fill="#526879" aria-label="LUT4 與吞吐量散點圖">';
+      for (let i = 0; i <= 4; i++) {
+        let a = (peak * i) / 4,
+          b = Math.round((maxLut * i) / 4);
+        s += `<path d="M55 ${y(a)}H660 M${x(b)} 26V251" stroke="#e1e9ed"/><text x="47" text-anchor="end" y="${y(a) + 4}">${fmt(a)}</text><text x="${x(b)}" y="274" text-anchor="middle">${b}</text>`;
+      }
+      for (const r of [...rows].sort(
+        (a, b) => (a === picked) - (b === picked),
+      )) {
+        const c = core(r),
+          sel = r === picked;
+        s += `<g class="graph-point" data-id="${r.id}" transform="translate(${x(c.lut)} ${y(rate(r))})"><title>${c.name} · ${r.banks} banks · ${fmt(rate(r))} M/s</title><circle r="${sel ? 9 : 6}" stroke="${sel ? "#e78328" : "white"}" stroke-width="${sel ? 3 : 1.5}" fill="${r.pareto ? "#008471" : "#aabdc8"}"/></g>`;
+      }
+      $("graph").innerHTML = s + "</svg>";
+    }
+    D.rows.forEach((r, i) => (r.id = i));
+    function render() {
+      $("budget").textContent = $("lut").value;
+      for (const id of ["host", "resident"])
+        $(id).setAttribute("aria-pressed", mode === id);
+      const rows = D.rows.filter(
+        (r) =>
+          core(r).lut <= +$("lut").value &&
+          r.banks <= +$("banks").value &&
+          (!$("strict").checked || core(r).fmax >= d.mhz),
+      );
+      for (const r of rows) {
+        const a = core(r);
+        r.pareto = !rows.some((t) => {
+          const b = core(t);
+          return (
+            b.ff <= a.ff &&
+            b.lut <= a.lut &&
+            t.banks <= r.banks &&
+            t[mode].total <= r[mode].total &&
+            (b.ff < a.ff ||
+              b.lut < a.lut ||
+              t.banks < r.banks ||
+              t[mode].total < r[mode].total)
+          );
+        });
+      }
+      const shown = rows
+        .filter((r) => !$("front").checked || r.pareto)
+        .sort(
+          (a, b) => a[mode].total - b[mode].total || core(a).lut - core(b).lut,
+        );
+      $("empty").hidden = !!shown.length;
+      $("results").hidden = !shown.length;
+      if (!shown.length) return;
+      if (!shown.includes(picked)) picked = shown[0];
+      const r = picked,
+        c = core(r),
+        p = r[mode],
+        fast = shown[0],
+        pass = c.fmax >= d.mhz;
+      $("cards").innerHTML =
+        tile(
+          "最快排程",
+          core(fast).name,
+          fast.banks + " banks · " + time(fast[mode].total),
+        ) +
+        tile(
+          "選取排程的估計時間",
+          time(p.total),
+          p.cpu == null ? "CPU 未校正" : "CPU " + time(p.cpu),
+        ) +
+        tile(
+          "相對 CPU 的加速比",
+          ratio(p.speedup),
+          p.speedup == null
+            ? "缺少基準"
+            : p.speedup > 1
+              ? "值得上板評估"
+              : "低於或等於 CPU 基準",
+        ) +
+        tile(
+          "達標核心數",
+          C.filter((c) => c.fmax >= d.mhz).length + " / " + C.length,
+          "全部核心 · 目標 " + fmt(d.mhz) + " MHz",
+        );
+      plot(shown);
+      $("detail").innerHTML =
+        `<div class="spread"><h2 class="mono">${c.name}</h2><span class="tag ${pass ? "pass" : "warn"}">${pass ? "時脈達標" : "低於目標"}</span></div>` +
+        line("握手協定 SAT 檢查", c.protocol_steps + " steps") +
+        line("通道 / Bank / II", c.lanes + " / " + r.banks + " / " + r.ii) +
+        line("佈線估計 → 採用 MHz", fmt(c.fmax) + " → " + fmt(r.mhz)) +
+        line("核心 LUT4 / FF / Carry", c.lut + " / " + c.ff + " / " + c.carry) +
+        line("含測試外殼的邏輯單元", c.logic_cells) +
+        line("主機傳輸", time(p.transfer)) +
+        line("板上執行", time(p.device)) +
+        line("啟動", time(d.launch_us)) +
+        `<div class="notice ${p.speedup > 1 ? "pass" : ""}">${p.cpu == null ? "尚無 CPU 基準。" : r.resident.speedup <= 1 ? "即使免除主機傳輸仍無法超越 CPU。優先檢查計算吞吐量與板上頻寬。" : p.speedup > 1 ? "模型預測有加速潛力。仍需驗證記憶體供給與實際板卡時脈。" : "建議讓多個階段共用板上資料，減少主機往返。"}</div>`;
+      $("counter").textContent =
+        `顯示 ${shown.length} / ${D.rows.length} 組 · 按時間排序`;
+      $("table").innerHTML = shown
+        .map((q) => {
+          const t = core(q);
+          return `<tr data-id="${q.id}" class="${r === q ? "selected" : ""}"><td><button>${t.name}</button></td><td>${q.banks}</td><td>${q.ii}</td><td>${t.depth}</td><td>${t.lut}</td><td>${t.ff}</td><td>${fmt(t.fmax)}</td><td>${fmt(q.mhz)}</td><td>${time(q[mode].total)}</td><td>${ratio(q[mode].speedup)}</td><td class="accent">${q.pareto ? "是" : "—"}</td></tr>`;
+        })
+        .join("");
+      $("code").textContent = c.source;
+      $("sha").textContent =
+        `a ← ${D.loop.rtl.inputs[0]} · b ← ${D.loop.rtl.inputs[1]} · y → ${D.loop.rtl.output} · SHA-256 ${c.sha256}`;
+    }
+    $("save").onclick = () => {
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([core(picked).source], { type: "text/plain" }),
+      );
+      a.download = core(picked).name + "_kernel.sv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    };
+    for (const id of ["host", "resident"])
+      $(id).onclick = () => {
+        mode = id;
+        picked = null;
+        render();
+      };
+    for (const id of ["lut", "banks", "strict", "front"])
+      $(id).oninput = () => {
+        picked = null;
+        render();
+      };
+    $("reset").onclick = reset;
+    document.addEventListener("click", (e) => {
+      const node = e.target.closest("[data-id]");
+      if (node) {
+        picked = D.rows[+node.dataset.id];
+        render();
+      }
+    });
+    reset();
+  </script>
+</html>

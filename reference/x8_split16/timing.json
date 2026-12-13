@@ -1,0 +1,1052 @@
+{
+  "critical_paths": [
+    {
+      "from": "posedge clk$SB_IO_IN_$glb_clk",
+      "path": [
+        {
+          "delay": 0.5400000214576721,
+          "from": {
+            "cell": "dut.element[4].r12_SB_DFFE_Q_15_DFFLC",
+            "loc": [
+              7,
+              3
+            ],
+            "port": "O"
+          },
+          "to": {
+            "cell": "dut.element[4].r12_SB_DFFE_Q_15_DFFLC",
+            "loc": [
+              7,
+              3
+            ],
+            "port": "O"
+          },
+          "type": "clk-to-q"
+        },
+        {
+          "delay": 0.5879999995231628,
+          "from": {
+            "cell": "dut.element[4].r12_SB_DFFE_Q_15_DFFLC",
+            "loc": [
+              7,
+              3
+            ],
+            "port": "O"
+          },
+          "net": "dut.element[4].r12[16]",
+          "sources": [
+            "kernel.sv:45.16-45.19"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1_SB_LUT4_O_LC",
+            "loc": [
+              6,
+              4
+            ],
+            "port": "I3"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.3149999976158142,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1_SB_LUT4_O_LC",
+            "loc": [
+              6,
+              4
+            ],
+            "port": "I3"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1_SB_LUT4_O_LC",
+            "loc": [
+              6,
+              4
+            ],
+            "port": "O"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 1.2740000486373901,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1_SB_LUT4_O_LC",
+            "loc": [
+              6,
+              4
+            ],
+            "port": "O"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1[2]",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1_SB_LUT4_I2_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "I2"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.23100000619888306,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1_SB_LUT4_I2_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "I2"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1_SB_LUT4_I2_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_I1_SB_LUT4_I2_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0.19599999487400055,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              8
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.12600000202655792,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "CIN"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0.2590000033378601,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI",
+          "sources": [
+            "kernel.sv:51.47-51.69",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "I3"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.3149999976158142,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "I3"
+          },
+          "to": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "O"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0.5879999995231628,
+          "from": {
+            "cell": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_LUT4_I3_LC",
+            "loc": [
+              5,
+              9
+            ],
+            "port": "O"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D_SB_LUT4_O_I3_SB_CARRY_CO_CI_SB_LUT4_I3_O[1]",
+          "sources": [
+            "kernel.sv:53.47-53.77",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/cells_map.v:6.21-6.22"
+          ],
+          "to": {
+            "cell": "dut.element[4].r16_SB_DFFE_Q_1_D_SB_LUT4_O_LC",
+            "loc": [
+              6,
+              10
+            ],
+            "port": "I1"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.2590000033378601,
+          "from": {
+            "cell": "dut.element[4].r16_SB_DFFE_Q_1_D_SB_LUT4_O_LC",
+            "loc": [
+              6,
+              10
+            ],
+            "port": "I1"
+          },
+          "to": {
+            "cell": "dut.element[4].r16_SB_DFFE_Q_1_D_SB_LUT4_O_LC",
+            "loc": [
+              6,
+              10
+            ],
+            "port": "COUT"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0.2590000033378601,
+          "from": {
+            "cell": "dut.element[4].r16_SB_DFFE_Q_1_D_SB_LUT4_O_LC",
+            "loc": [
+              6,
+              10
+            ],
+            "port": "COUT"
+          },
+          "net": "dut.element[4].r15_SB_DFFE_Q_D[3]",
+          "sources": [
+            "kernel.sv:53.47-53.77",
+            "/share/ice40/arith_map.v:62.5-70.4",
+            "/share/ice40/abc9_model.v:4.9-4.11"
+          ],
+          "to": {
+            "cell": "dut.element[4].r16_SB_DFFE_Q_D_SB_LUT4_O_LC",
+            "loc": [
+              6,
+              10
+            ],
+            "port": "I3"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.33500000834465027,
+          "from": {
+            "cell": "dut.element[4].r16_SB_DFFE_Q_D_SB_LUT4_O_LC",
+            "loc": [
+              6,
+              10
+            ],
+            "port": "I3"
+          },
+          "to": {
+            "cell": "dut.element[4].r16_SB_DFFE_Q_D_SB_LUT4_O_LC",
+            "loc": [
+              6,
+              10
+            ],
+            "port": "I3"
+          },
+          "type": "setup"
+        }
+      ],
+      "to": "posedge clk$SB_IO_IN_$glb_clk"
+    },
+    {
+      "from": "<async>",
+      "path": [
+        {
+          "delay": 0,
+          "from": {
+            "cell": "din$sb_io",
+            "loc": [
+              33,
+              5
+            ],
+            "port": "D_IN_0"
+          },
+          "to": {
+            "cell": "din$sb_io",
+            "loc": [
+              33,
+              5
+            ],
+            "port": "D_IN_0"
+          },
+          "type": "source"
+        },
+        {
+          "delay": 1.8480000495910645,
+          "from": {
+            "cell": "din$sb_io",
+            "loc": [
+              33,
+              5
+            ],
+            "port": "D_IN_0"
+          },
+          "net": "din$SB_IO_IN",
+          "sources": [
+            "timing.sv:1.35-1.38"
+          ],
+          "to": {
+            "cell": "dut.a_SB_DFF_Q_255_DFFLC",
+            "loc": [
+              18,
+              5
+            ],
+            "port": "I0"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.46799999475479126,
+          "from": {
+            "cell": "dut.a_SB_DFF_Q_255_DFFLC",
+            "loc": [
+              18,
+              5
+            ],
+            "port": "I0"
+          },
+          "to": {
+            "cell": "dut.a_SB_DFF_Q_255_DFFLC",
+            "loc": [
+              18,
+              5
+            ],
+            "port": "I0"
+          },
+          "type": "setup"
+        }
+      ],
+      "to": "posedge clk$SB_IO_IN_$glb_clk"
+    },
+    {
+      "from": "posedge clk$SB_IO_IN_$glb_clk",
+      "path": [
+        {
+          "delay": 0.5400000214576721,
+          "from": {
+            "cell": "clear_SB_DFF_Q_DFFLC",
+            "loc": [
+              1,
+              17
+            ],
+            "port": "O"
+          },
+          "to": {
+            "cell": "clear_SB_DFF_Q_DFFLC",
+            "loc": [
+              1,
+              17
+            ],
+            "port": "O"
+          },
+          "type": "clk-to-q"
+        },
+        {
+          "delay": 1.6679999828338623,
+          "from": {
+            "cell": "clear_SB_DFF_Q_DFFLC",
+            "loc": [
+              1,
+              17
+            ],
+            "port": "O"
+          },
+          "net": "clear",
+          "sources": [
+            "kernel.sv:4.96-4.99"
+          ],
+          "to": {
+            "cell": "ack_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              31
+            ],
+            "port": "I3"
+          },
+          "type": "routing"
+        },
+        {
+          "delay": 0.3149999976158142,
+          "from": {
+            "cell": "ack_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              31
+            ],
+            "port": "I3"
+          },
+          "to": {
+            "cell": "ack_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              31
+            ],
+            "port": "O"
+          },
+          "type": "logic"
+        },
+        {
+          "delay": 0.5879999995231628,
+          "from": {
+            "cell": "ack_SB_LUT4_O_LC",
+            "loc": [
+              1,
+              31
+            ],
+            "port": "O"
+          },
+          "net": "ack$SB_IO_OUT",
+          "sources": [
+            "timing.sv:1.93-1.96"
+          ],
+          "to": {
+            "cell": "ack$sb_io",
+            "loc": [
+              0,
+              31
+            ],
+            "port": "D_OUT_0"
+          },
+          "type": "routing"
+        }
+      ],
+      "to": "<async>"
+    }
+  ],
+  "fmax": {
+    "clk$SB_IO_IN_$glb_clk": {
+      "achieved": 147.1237335205078,
+      "constraint": 150
+    }
+  },
+  "utilization": {
+    "ICESTORM_LC": {
+      "available": 7680,
+      "used": 3715
+    },
+    "ICESTORM_PLL": {
+      "available": 2,
+      "used": 0
+    },
+    "ICESTORM_RAM": {
+      "available": 32,
+      "used": 0
+    },
+    "SB_GB": {
+      "available": 8,
+      "used": 2
+    },
+    "SB_IO": {
+      "available": 206,
+      "used": 10
+    },
+    "SB_WARMBOOT": {
+      "available": 1,
+      "used": 0
+    }
+  }
+}

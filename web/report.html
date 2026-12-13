@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
+  <title>AccelScope · FPGA 加速評估</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6f8;
+      color: #142335;
+      font:
+        14px/1.6 "Segoe UI",
+        "Microsoft JhengHei",
+        sans-serif;
+      --muted: #516577;
+      --line: #dae2e9;
+      --mint: #007863;
+    }
+    header {
+      background: #102738;
+      color: #fff;
+    }
+    .wrap {
+      width: min(1190px, 94%);
+      margin: auto;
+    }
+    .bar,
+    .flex,
+    .row,
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .bar {
+      min-height: 68px;
+    }
+    .brand {
+      font:
+        bold 21px "Segoe UI",
+        sans-serif;
+      letter-spacing: -0.8px;
+    }
+    .bar small {
+      color: #b1c3d4;
+    }
+    .end {
+      margin-left: auto;
+    }
+    main {
+      padding: 25px 0;
+    }
+    .row {
+      justify-content: space-between;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 25px;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    h3 {
+      font-size: 14px;
+    }
+    .hint,
+    small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .mono,
+    code,
+    .value {
+      font-family: Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+    .pill {
+      background: #e1f4ef;
+      color: #056751;
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 272px minmax(0, 1fr);
+      align-items: start;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      min-width: 0;
+    }
+    .layout > div,
+    .layout > aside {
+      display: grid;
+      gap: 15px;
+      min-width: 0;
+    }
+    button,
+    select {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 7px;
+      border: 1px solid #cdd8e0;
+      background: white;
+      padding: 7px 11px;
+      color: inherit;
+    }
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #e68925;
+    }
+    button:hover {
+      background: #f1f6f7;
+    }
+    .nav {
+      padding: 15px 10px;
+    }
+    .nav h3 {
+      padding: 0 9px 8px;
+    }
+    button.item {
+      border: 1px solid transparent;
+      text-align: left;
+      width: 100%;
+      display: block;
+      padding: 11px;
+      margin: 2px 0;
+    }
+    button.item.on {
+      border-color: #95cbc1;
+      background: #ebf8f5;
+    }
+    button.item b {
+      font:
+        600 14px Consolas,
+        monospace;
+      overflow-wrap: anywhere;
+    }
+    .item small {
+      display: block;
+      margin-top: 4px;
+    }
+    .item span {
+      float: right;
+      font: 600 13px/1.8 Consolas;
+      color: var(--mint);
+    }
+    .item span.warn {
+      color: #9f5714;
+    }
+    .controls {
+      gap: 6px;
+    }
+    .mode {
+      font-size: 13px;
+    }
+    .mode.on {
+      background: #153a50;
+      color: white;
+      border-color: #153a50;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 14px;
+    }
+    .stats section {
+      padding: 14px;
+      background: #f4f7fa;
+      border-radius: 8px;
+    }
+    .value {
+      font-size: clamp(18px, 2.1vw, 30px);
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .stats section:first-child {
+      background: #102d40;
+      color: white;
+    }
+    .stats section:first-child small {
+      color: #bcd3e2;
+    }
+    .stats section:first-child .value {
+      color: #72ebc6;
+    }
+    .notice {
+      border-left: 3px solid #df8726;
+      background: #fff7ed;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .notice.good {
+      border-color: #009675;
+      background: #e8f8f4;
+    }
+    .plot {
+      width: 100%;
+      display: block;
+      margin: 10px 0 0;
+    }
+    .legend {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend i {
+      display: inline-block;
+      width: 17px;
+      height: 3px;
+      vertical-align: middle;
+      margin: 0 5px 2px 0;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    dl {
+      margin: 10px 0 0;
+    }
+    dl div {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      border-top: 1px solid #e8edf1;
+      padding: 7px 0;
+    }
+    dt {
+      color: var(--muted);
+    }
+    dd {
+      margin: 0;
+      text-align: right;
+      font:
+        600 13px/1.8 Consolas,
+        monospace;
+    }
+    .strip {
+      height: 11px;
+      display: flex;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 15px 0 10px;
+    }
+    .foot {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 0 32px;
+    }
+    #source {
+      overflow-wrap: anywhere;
+    }
+    .space {
+      margin-top: 14px;
+    }
+    summary {
+      cursor: pointer;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 5px;
+      border-bottom: 1px solid var(--line);
+    }
+    .scroll {
+      overflow: auto;
+      max-height: 250px;
+    }
+    @media (max-width: 830px) {
+      .layout,
+      .split {
+        grid-template-columns: 1fr;
+      }
+      .layout aside {
+        display: contents;
+      }
+      .nav {
+        order: -2;
+      }
+      .layout > div {
+        order: -1;
+      }
+      .nav button.item {
+        width: 49%;
+        vertical-align: top;
+        display: inline-block;
+      }
+      .card {
+        padding: 14px;
+      }
+      .stats section {
+        padding: 10px;
+      }
+      .stats {
+        gap: 5px;
+      }
+      .stats small {
+        font-size: 11px;
+      }
+      .value {
+        font-size: 17px;
+      }
+      .bar small {
+        display: none;
+      }
+      .bar {
+        min-height: 54px;
+      }
+      .mode {
+        padding: 6px;
+      }
+      .legend {
+        gap: 6px;
+      }
+      .plot {
+        min-width: 540px;
+      }
+      .stats .value {
+        overflow-wrap: anywhere;
+      }
+      h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
+  <header>
+    <div class="wrap bar">
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="#6ff2cc"
+        stroke-width="2.5"
+      >
+        <path d="M2 24h6V8h6v16h6V8h6v16h5" /></svg
+      ><span class="brand">AccelScope</span
+      ><small>FPGA / OFFLOAD ANALYSIS</small
+      ><span class="end mono" id="source"></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row">
+      <div>
+        <h1>哪些迴圈值得交給 FPGA？</h1>
+        <p class="hint">
+          比較 CPU 基準與 FPGA 端到端估算，包含啟動和資料搬移時間。
+        </p>
+      </div>
+      <div class="flex">
+        <label for="size">迭代次數 N</label
+        ><select id="size"></select>
+      </div>
+    </div>
+    <div class="layout">
+      <aside>
+        <section class="card nav" id="nav"></section>
+        <section class="card" id="board"></section>
+        <section class="card" id="rtl"></section>
+      </aside>
+      <div id="detail"></div>
+    </div>
+    <div class="foot">
+      <b>解讀限制</b>　CPU 依每次迭代耗時線性外推。FPGA
+      模型假設資料不重疊、板上讀寫與計算可完全重疊，主機傳輸與運算依序執行。未驗證實際時脈、記憶體分區、管線排程或板上效能。<br /><span
+        id="origin"
+      ></span>
+    </div>
+  </main>
+  <script id="data" type="application/json">
+    __REPORT_JSON__
+  </script>
+  <script>
+    const D = JSON.parse(document.getElementById("data").textContent),
+      d = D.design,
+      $ = (s) => document.getElementById(s);
+    const esc = (s) =>
+      String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const num = (x) => x.toLocaleString("en-US"),
+      ratio = (x) =>
+        x == null
+          ? "N/A"
+          : x < 0.001
+            ? "<0.001×"
+            : x.toFixed(x < 0.1 ? 3 : 2) + "×",
+      time = (x) =>
+        x == null
+          ? "N/A"
+          : x < 1
+            ? (x * 1000).toFixed(2) + " ns"
+            : x >= 1000
+              ? (x / 1000).toFixed(3) + " ms"
+              : x.toFixed(2) + " µs";
+    const list = (rows) =>
+      "<dl>" +
+      rows
+        .map(
+          ([k, v]) =>
+            "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>",
+        )
+        .join("") +
+      "</dl>";
+    const labels = ["往返傳輸", "4 倍頻寬", "資料常駐"],
+      colors = ["#be5f18", "#4565cb", "#00846e"];
+    let mode = 0,
+      n = d.n,
+      point = (row, i = mode) => row.modes[i]?.curve.find((p) => p.n === n);
+    let rows = D.rows.sort(
+        (a, b) => (point(b)?.speedup ?? -1) - (point(a)?.speedup ?? -1),
+      ),
+      active = rows[0];
+    $("source").textContent = D.source;
+    $("origin").textContent = "CPU 基準來源 · " + d.cpu_source;
+    $("board").innerHTML =
+      "<h3>硬體假設</h3>" +
+      list([
+        ["目標時脈", d.mhz + " MHz"],
+        ["主機連線", d.link_gbs + " GB/s"],
+        ["板上記憶體", d.memory_gbs + " GB/s"],
+        ["啟動延遲", d.launch_us + " µs"],
+      ]) +
+      '<p class="hint space">各情境只調整主機傳輸。資料常駐仍計入啟動和板上存取。</p>';
+    if (D.rtl) {
+      const r = D.rtl;
+      $("rtl").innerHTML =
+        '<h3>RTL 合成實例</h3><p class="hint mono">add_u32 · 16 lanes · iCE40</p>' +
+        list(Object.entries(r.cells)) +
+        '<p class="hint space">Yosys SAT 通過兩步檢查。僅含加法核心，未做佈局繞線。</p>';
+    } else $("rtl").hidden = true;
+    $("size").innerHTML = (
+      rows.find((r) => r.modes.length)?.modes[0].curve || [{ n }]
+    )
+      .map((p) => '<option value="' + p.n + '">' + num(p.n) + "</option>")
+      .join("");
+    $("size").value = n;
+    $("size").onchange = (e) => {
+      n = +e.target.value;
+      draw();
+    };
+    function chart(r) {
+      const curve = r.modes[mode].curve,
+        cap =
+          Math.max(
+            1.2,
+            ...r.modes.flatMap((m) => m.curve.map((p) => p.speedup)),
+          ) * 1.1;
+      const X = (v) => 49 + (682 * Math.log2(v)) / Math.log2(curve.at(-1).n),
+        Y = (v) => 201 - (181 * v) / cap;
+      let g =
+        '<svg class="plot" viewBox="0 0 760 237" role="img" aria-label="加速比對迭代次數，資料表在下方" font-family="Consolas,monospace" font-size="12" fill="#566b80">';
+      for (let i = 0; i <= 4; i++) {
+        let v = (cap * i) / 4;
+        g += `<path d="M49 ${Y(v)}H731" stroke="#e2e8ef"/><text x="41" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(2)}</text>`;
+      }
+      for (const [i, t] of [
+        [0, "1"],
+        [6, "64"],
+        [10, "1K"],
+        [14, "16K"],
+        [18, "256K"],
+        [22, "4M"],
+        [26, "64M"],
+      ])
+        g += `<text x="${X(2 ** i)}" y="224" text-anchor="middle">${t}</text>`;
+      g += `<path d="M49 ${Y(1)}H731" stroke="#34495c" stroke-dasharray="5 5"/><text x="54" y="${Y(1) - 7}">CPU 1×</text><path d="M${X(n)} 14V201" stroke="#96a9b9" stroke-dasharray="3 3"/>`;
+      for (const i of [0, 1, 2].sort((a, b) => (a === mode) - (b === mode))) {
+        let m = r.modes[i];
+        g += `<polyline points="${m.curve.map((p) => X(p.n) + "," + Y(p.speedup)).join(" ")}" fill="none" stroke="${colors[i]}" stroke-width="${i === mode ? 3.5 : 2}" stroke-linejoin="round"/><circle cx="${X(n)}" cy="${Y(point(r, i).speedup)}" r="${i === mode ? 5 : 3}" fill="${colors[i]}" stroke="white"/>`;
+      }
+      return '<div class="scroll">' + g + "</svg></div>";
+    }
+    function draw() {
+      $("nav").innerHTML =
+        "<h3>候選迴圈 · " +
+        rows.length +
+        "</h3>" +
+        rows
+          .map((r, i) => {
+            let p = point(r),
+              l = r.loop;
+            return `<button class="item ${r === active ? "on" : ""}" aria-pressed="${r === active}" data-row="${i}"><span class="${p ? "" : "warn"}">${p ? ratio(p.speedup) : l.issues.length ? "待檢查" : "待設定"}</span><b>${esc(l.name)}</b><small>L${l.line} · ${{ stream: "串流", reduction: "歸約", review: "相依性檢查" }[l.kind]}</small></button>`;
+          })
+          .join("");
+      const r = active,
+        l = r.loop,
+        p = point(r),
+        s = d.kernels[l.key],
+        m = r.modes[mode],
+        el = $("detail");
+      let top = `<section class="card"><div class="row"><h2 class="mono">${esc(l.key)}</h2><div class="controls">${labels.map((t, i) => `<button class="mode ${mode === i ? "on" : ""}" aria-pressed="${mode === i}" data-mode="${i}">${t}</button>`).join("")}</div></div>`;
+      if (!p) {
+        el.innerHTML =
+          top +
+          '<h2 class="space">暫不估算</h2><p>先確認下列條件，避免把不可靠的假設列入排名。</p><ul>' +
+          (l.issues.length
+            ? l.issues
+            : [
+                "Add this loop key to the design profile with lanes, ii and depth.",
+              ]
+          )
+            .map((x) => "<li>" + esc(x) + "</li>")
+            .join("") +
+          "</ul></section>";
+        return;
+      }
+      const stat = (t, v) =>
+        "<section><small>" +
+        t +
+        '</small><div class="value">' +
+        v +
+        "</div></section>";
+      let win = p.speedup > 1,
+        limit = Math.max(d.launch_us, p.transfer, p.device),
+        reason =
+          limit === d.launch_us
+            ? "啟動延遲"
+            : limit === p.transfer
+              ? "主機傳輸"
+              : p.memory > p.compute
+                ? "板上頻寬"
+                : "管線運算";
+      top +=
+        '<div class="stats">' +
+        stat("端到端加速比", ratio(p.speedup)) +
+        stat("CPU 基準時間", time(p.cpu)) +
+        stat("FPGA 估計時間", time(p.total)) +
+        "</div>";
+      top +=
+        '<div class="notice ' +
+        (win ? "good" : "") +
+        '"><b>' +
+        (p.cpu == null
+          ? "尚無 CPU 基準"
+          : win
+            ? "值得進一步合成驗證"
+            : "未超過 CPU") +
+        "</b>　主要限制為" +
+        reason +
+        "。" +
+        (p.cpu == null
+          ? ""
+          : p.break_even_gbs == null
+            ? "即使免除主機傳輸，仍無法超過 CPU。"
+            : "若每批往返傳輸，追平 CPU 需約 " +
+              p.break_even_gbs.toFixed(2) +
+              " GB/s。") +
+        "</div></section>";
+      let plot =
+        p.cpu == null
+          ? ""
+          : `<section class="card"><div class="row"><h3>加速比 × 迭代次數</h3><div class="flex legend">${labels.map((t, i) => '<span><i style="background:' + colors[i] + '"></i>' + t + " " + ratio(point(r, i).speedup) + "</span>").join("")}</div></div>${chart(r)}<p class="hint">${labels[mode]} · ${m.first_win ? "首個勝過 CPU 的取樣點為 N = " + num(m.first_win) : "取樣範圍內沒有勝過 CPU 的點"}。橫軸採 log₂ 刻度。</p><details class="space"><summary>查看各取樣點</summary><div class="scroll"><table><thead><tr><th>N</th><th>CPU</th><th>FPGA</th><th>加速比</th></tr></thead><tbody>${m.curve.map((q) => "<tr><td>" + num(q.n) + "</td><td>" + time(q.cpu) + "</td><td>" + time(q.total) + "</td><td>" + ratio(q.speedup) + "</td></tr>").join("")}</tbody></table></div></details></section>`;
+      const bytes = (o) => Object.values(o).reduce((a, b) => a + b, 0),
+        parts = [d.launch_us, p.transfer, p.device];
+      el.innerHTML =
+        top +
+        plot +
+        `<section class="split"><div class="card"><h3>FPGA 時間分解</h3><div class="strip">${parts.map((v, i) => '<i style="width:' + (v / p.total) * 100 + "%;background:" + ["#8397aa", "#be5f18", "#00846e"][i] + '"></i>').join("")}</div>${list(["啟動", "主機傳輸", "板上執行"].map((k, i) => [k, time(parts[i]) + " · " + ((100 * parts[i]) / p.total).toFixed(1) + "%"]))}<p class="hint">板上取較慢者：運算 ${time(p.compute)}、記憶體 ${time(p.memory)}。</p></div><div class="card"><h3>排程與資料量</h3>${list(
+          [
+            ["平行通道 / II / 深度", [s.lanes, s.ii, s.depth].join(" / ")],
+            [
+              "每次迭代讀入 / 寫出",
+              bytes(l.reads) + " B / " + bytes(l.writes) + " B",
+            ],
+            ["每批純量輸出", l.scalar_bytes + " B"],
+            [
+              "CPU 每次迭代",
+              s.cpu_ns == null ? "N/A" : s.cpu_ns.toFixed(4) + " ns",
+            ],
+          ],
+        )}<p class="hint">${l.kind === "reduction" ? "歸約需驗證平行累加器與最終合併延遲。" : "請驗證指標不重疊及每周期所需的記憶體埠數。"}</p></div></section>`;
+    }
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.row != null) active = rows[+b.dataset.row];
+      else mode = +b.dataset.mode;
+      draw();
+      document
+        .querySelector(
+          b.dataset.row != null ? "button.item.on" : "button.mode.on",
+        )
+        ?.focus({ preventScroll: true });
+    });
+    draw();
+  </script>
+</html>

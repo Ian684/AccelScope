@@ -1,0 +1,13 @@
+{
+  "tool": "0.71.188-dev.1267",
+  "target": "iCE40",
+  "module": "add_u32",
+  "lanes": 16,
+  "proof": "Yosys SAT · registered sum and valid at step 2",
+  "cells": {
+    "SB_CARRY": 496,
+    "SB_DFF": 513,
+    "SB_LUT4": 512
+  },
+  "sha256": "9683878bd07dc439bc4376c98d86776f41e3992414c56739e370c7cdfdb479de"
+}
