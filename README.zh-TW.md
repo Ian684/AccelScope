@@ -69,6 +69,16 @@ Start-Process .\my-report\index.html
 - 只想重現內建數字時，用 examples\measured.json 取代 my-design.json。範例的 CPU 數據只適用於隨附程式和當次量測環境。
 - 報告的「追平 CPU 需約」是端到端損益平衡點。加速器若連資料常駐都較慢，應先檢查排程和板上記憶體，再考慮主機頻寬。
 
+## PYNQ 實機冒煙測試
+
+在 PYNQ-Z2 或 PYNQ-ZU 的 Jupyter 端執行：
+
+```sh
+python tools/pynq-board-test.py --output board-test.json
+```
+
+腳本載入板卡隨附的 `base.bit`，記錄型號、PYNQ/Python 平台、CPU 次數基準及可辨識 DMA IP 的暫存器狀態。這是上板連線、overlay 載入與處理器基準，不會聲稱已驗證 AccelScope 所產生的自訂位元流或 DMA 資料路徑。
+
 ## 範圍
 
-目前一次分析單一檔案中的一般 for 迴圈。工具以語法和資料寬度推估流量，無法保證沒有別名或跨迭代相依性。需要檢查的迴圈不給速度預測。加法器 RTL 是獨立手寫的驗證範例。示範沒有實體 FPGA 量測，不能用來保證板上效能。
+目前一次分析單一檔案中的一般 for 迴圈。工具以語法和資料寬度推估流量，無法保證沒有別名或跨迭代相依性。需要檢查的迴圈不給速度預測。加法器 RTL 是獨立手寫的驗證範例。Z2 和 ZU 已完成 bundled base overlay 的上板 smoke 驗證；示範中的 AccelScope 自訂核心及 DMA 資料路徑尚未完成實體 FPGA 量測，不能用來保證板上效能。

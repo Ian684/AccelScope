@@ -82,6 +82,15 @@ break_even_gbs = B / (1000 * (cpu - launch_us - device))
 
 The parity field is null if the denominator is nonpositive or CPU time is unavailable. First win is the first sampled size above 1×. Compute and board traffic overlap ideally. Host traffic does not overlap device work. Resident mode excludes initial placement and final retrieval. No pin, BRAM, routing, timing closure, arbitration or resource feasibility checks are implied.
 
+### PYNQ board smoke evidence
+
+Z2 and ZU PYNQ boards have been checked with their bundled `base.bit` overlays:
+
+- Z2: XC7Z020, PYNQ 2.5, two CPUs; a 1,048,576-item benchmark had a 95.13 ms median over five rounds.
+- ZU: PYNQ-ZU RevB, XCZU5EG, PYNQ 3.0.1, four CPUs; a 1,048,576-item benchmark had a 39.30 ms median over five rounds.
+
+Run `python tools/pynq-board-test.py --output board-test.json` on a PYNQ board to reproduce the overlay-load and CPU smoke check. Raw checked-in evidence is in `reference/pynq-board-smoke.json`. This is board connectivity and overlay verification, not validation of an AccelScope-generated custom overlay or DMA datapath.
+
 ### Supported subset
 
 The libclang frontend walks ordinary for loops in the primary file. It recognizes simple zero-based unit-stride direct accesses and a limited unsigned += reduction. It flags shifted indices, indirection, hidden calls, branching and other uncertain patterns for review. This is a syntactic heuristic, not a dependence proof. C++ templates, hidden side effects, aliases, macros, shared state, multiple nested scopes and complex expressions can be missed or misclassified. Inspect each candidate before using its estimates. Operator counts are descriptive, never a resource estimate.
