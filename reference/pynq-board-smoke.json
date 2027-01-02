@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "timestamp": "2027-01-02T19:45:48+08:00",
+  "scope": "PYNQ base overlay smoke test only; no AccelScope generated custom overlay",
+  "boards": [
+    {
+      "board": "Z2",
+      "ip": "192.168.2.99",
+      "fpga": "xc7z020",
+      "pynq": "2.5",
+      "platform": "Linux-4.19.0-xilinx-v2019.1-armv7l-with-pynqlinux-v2.5-glasgow",
+      "cpu_count": 2,
+      "overlay": "/home/xilinx/pynq/overlays/base/base.bit",
+      "benchmark": {
+        "size": 1048576,
+        "rounds": 5,
+        "median_ms": 95.12938201078214,
+        "samples_ms": [95.02003001398407, 95.05959998932667, 95.12938201078214, 95.23394101415761, 95.3514059947338],
+        "sum": 523476000
+      }
+    },
+    {
+      "board": "ZU",
+      "ip": "192.168.3.1",
+      "fpga": "xczu5eg",
+      "model": "TUL PYNQ-ZU RevB",
+      "pynq": "3.0.1",
+      "platform": "Linux-5.15.19-xilinx-v2022.1-aarch64-with-glibc2.35",
+      "cpu_count": 4,
+      "overlay": "/home/xilinx/pynq/overlays/base/base.bit",
+      "benchmark": {
+        "size": 1048576,
+        "rounds": 5,
+        "median_ms": 39.30469999977504,
+        "samples_ms": [39.01097000016307, 39.272909999908734, 39.30469999977504, 39.32225999960792, 39.44464999995034],
+        "sum": 523476000
+      }
+    }
+  ]
+}
